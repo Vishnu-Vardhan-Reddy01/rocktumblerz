@@ -1,231 +1,532 @@
-import { useState, useRef } from 'react';
-import { motion, useInView } from 'motion/react';
-import { MapPin, Clock, Navigation as NavIcon, Check } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  MapPin,
+  Clock,
+  Navigation as NavIcon,
+  Calendar,
+  Map as MapIcon,
+  Compass,
+  ExternalLink,
+} from 'lucide-react';
+import { CENTRES_DATA, BRAND } from '../data/content';
+import {
+  FadeUp,
+  Tilt3D,
+  DepthLayer,
+  SectionEyebrow,
+  FloatingPebblesStage,
+} from '../components/Playful3D';
 
-function FadeIn({ children, delay = 0, className = '' }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-50px' });
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-const centres = [
-  {
-    id: 'nanakramguda',
-    name: 'Nanakramguda',
-    locationName: 'Rock Tumblerz at Kidz District',
-    city: 'Hyderabad, Telangana',
-    status: 'Open for Visits',
-    statusBadge: 'Active Centre',
-    badgeColor: '#A8B99A',
-    timings: 'Monday to Friday · 9:00 AM – 12:00 PM',
-    ages: 'Ages 1–4 years',
-    description: 'A spacious movement-led playscape with natural wood fixtures, soft climbing slopes, tactile sensory atelier, and welcoming caregiver observation lounges.',
-    highlights: ['Natural wood open playscape', 'Sensory material stations', 'Stroller parking & secure entry'],
-    mapQuery: 'Kidz District Nanakramguda Hyderabad',
+// Coordinates & positioning on the illustrated Hyderabad playscape map
+const MAP_META = {
+  nanakramguda: {
+    x: 56,
+    y: 28,
+    areaLabel: 'Financial District',
+    hours: 'Mon–Fri · 9:00 AM–12:00 PM',
+    embedQuery: 'Kidz District Nanakramguda Hyderabad',
   },
-  {
-    id: 'kokapet',
-    name: 'Kokapet',
-    locationName: 'Rock Tumblerz at Peekazoo',
-    city: 'Hyderabad, Telangana',
-    status: 'Open for Visits',
-    statusBadge: 'Active Centre',
-    badgeColor: '#E9A18A',
-    timings: 'Monday to Friday · 9:00 AM – 12:00 PM',
-    ages: 'Ages 1–4 years',
-    description: 'Surrounded by calm greenery, our Kokapet studio features an expansive toddler movement floor, imaginative story caverns, and clay exploration tables.',
-    highlights: ['Expansive movement track', 'Imaginative Learning Worlds', 'Co-regulation quiet corners'],
-    mapQuery: 'Peekazoo Kokapet Hyderabad',
+  kokapet: {
+    x: 28,
+    y: 48,
+    areaLabel: 'Near Gandipet & ORR',
+    hours: 'Mon–Fri · 9:00 AM–12:00 PM',
+    embedQuery: 'Peekazoo Kokapet Hyderabad',
   },
-  {
-    id: 'kismathpur',
-    name: 'Kismathpur',
-    locationName: 'Rock Tumblerz at Play Panda',
-    city: 'Hyderabad, Telangana',
-    status: 'Coming Soon',
-    statusBadge: 'Inaugural Waitlist Open',
-    badgeColor: '#F2D58A',
-    timings: 'Monday to Friday · 9:00 AM – 12:00 PM',
-    ages: 'Ages 1–4 years',
-    description: 'Our newest upcoming exploratory studio in Kismathpur. Designing an innovative playscape tailored to toddler physical autonomy and sensory play.',
-    highlights: ['Purpose-built toddler playscape', 'Priority enrollment list open', 'Preview tours opening soon'],
-    mapQuery: 'Play Panda Kismathpur Hyderabad',
+  kismathpur: {
+    x: 68,
+    y: 74,
+    areaLabel: 'South-West Hyderabad',
+    hours: 'Visits open once the centre opens',
+    embedQuery: 'Play Panda Kismathpur Hyderabad',
   },
-];
+};
 
 export default function CentresSection({ onOpenBooking }) {
-  const [activeCentre, setActiveCentre] = useState(centres[0]);
+  const [selectedId, setSelectedId] = useState('nanakramguda');
+  const [mapMode, setMapMode] = useState('illustrated'); // 'illustrated' | 'google'
 
-  const openGoogleMaps = (query) => {
-    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`, '_blank', 'noopener,noreferrer');
+  const activeCentre =
+    CENTRES_DATA.centres.find((c) => c.id === selectedId) || CENTRES_DATA.centres[0];
+  const activeMeta = MAP_META[activeCentre.id];
+
+  const openMaps = (q) => {
+    window.open(
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   return (
-    <section id="centres" className="py-20 lg:py-28 bg-[#F5F0E7] relative overflow-hidden">
-      {/* Background accents */}
-      <div className="absolute top-10 left-10 w-80 h-80 rounded-full bg-[#E9A18A]/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-[#A8B99A]/15 blur-3xl pointer-events-none" />
+    <section id="centres" className="relative bg-[#FFFDF9] pt-28 sm:pt-32 pb-20 lg:pb-28 overflow-hidden">
+      <FloatingPebblesStage />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
-        
-        {/* Header from PDF */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <FadeIn>
-            <span className="inline-block text-[11px] font-bold tracking-[0.25em] uppercase text-[#B9A17D] mb-3">
-              Our Centres
-            </span>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#3D2F1F] leading-tight tracking-tight">
-              Find your Rock Tumblerz.
-            </h2>
-          </FadeIn>
-          <FadeIn delay={0.2}>
-            <p className="mt-4 text-base sm:text-lg text-[#6B5B3E] leading-relaxed">
-              Discover Rock Tumblerz at a location near you.
-            </p>
-          </FadeIn>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        <FadeUp>
+          <SectionEyebrow label={CENTRES_DATA.label} color="#A8B99A" />
+        </FadeUp>
+
+        {/* Headline */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl">
+            <FadeUp delay={0.05}>
+              <h1 className="font-display text-[2.3rem] sm:text-[3.1rem] lg:text-[3.5rem] font-bold text-[#2B1E12] leading-[1.08] tracking-tight">
+                {CENTRES_DATA.headline}
+              </h1>
+            </FadeUp>
+            <FadeUp delay={0.1}>
+              <p className="mt-4 font-display italic text-xl text-[#7A6349]">
+                {CENTRES_DATA.subhead}
+              </p>
+              <p className="mt-2.5 text-[15px] text-[#5C4E38] leading-[1.8]">
+                {CENTRES_DATA.note}
+              </p>
+            </FadeUp>
+          </div>
+
+          <FadeUp delay={0.12}>
+            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F9F6EF] border border-[#E6DAC6] text-[12.5px] font-semibold text-[#6B5B3E] shrink-0">
+              <Clock size={14} className="text-[#9A7B4F]" />
+              <span>{BRAND.scheduleShort}</span>
+            </div>
+          </FadeUp>
         </div>
 
-        {/* Centre Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16">
-          {centres.map((c, i) => {
-            const isComingSoon = c.id === 'kismathpur';
-            const isSelected = activeCentre.id === c.id;
+        {/* ─── INTERACTIVE 3-LOCATIONS MAP EXPLORER ─── */}
+        <FadeUp delay={0.08}>
+          <div className="clay-card rounded-[36px] border-2 border-[#E6DAC6] bg-white p-5 sm:p-8 mb-14 shadow-lg">
+            {/* Top Toolbar: Location Pills + Map View Toggle */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#EFE7D8]">
+              <div className="flex flex-wrap items-center gap-2">
+                {CENTRES_DATA.centres.map((c) => {
+                  const isSelected = c.id === selectedId;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => setSelectedId(c.id)}
+                      className={`relative px-4 py-2 rounded-full text-[13px] font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
+                        isSelected
+                          ? 'text-[#2B1E12]'
+                          : 'text-[#6B5B3E] hover:text-[#2B1E12] bg-[#F9F6EF] border border-[#E6DAC6]'
+                      }`}
+                    >
+                      {isSelected && (
+                        <motion.span
+                          layoutId="centre-map-pill"
+                          className="absolute inset-0 rounded-full border-2 border-[#2B1E12] shadow-xs"
+                          style={{ backgroundColor: `${c.color}40` }}
+                          transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                        />
+                      )}
+                      <span
+                        className="relative z-10 w-2.5 h-2.5 rounded-full clay-pebble"
+                        style={{ backgroundColor: c.color }}
+                      />
+                      <span className="relative z-10">{c.name}</span>
+                      <span className="relative z-10 text-[10px] font-bold uppercase tracking-wider opacity-75">
+                        · {c.status}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
 
-            return (
-              <FadeIn key={c.id} delay={i * 0.1}>
-                <motion.div
-                  onClick={() => setActiveCentre(c)}
-                  whileHover={{ y: -6, boxShadow: '0 20px 40px rgba(61,47,31,0.08)' }}
-                  transition={{ type: 'spring', stiffness: 350, damping: 24 }}
-                  className={`relative p-7 sm:p-8 rounded-3xl bg-white border cursor-pointer transition-all flex flex-col justify-between h-full ${
-                    isSelected
-                      ? 'border-[#3D2F1F] ring-2 ring-[#3D2F1F]/15 shadow-md'
-                      : 'border-[#D8C9AD]/80 hover:border-[#3D2F1F]/40'
+              {/* Switch between Illustrated All-3-Pins Map & Live Google Maps */}
+              <div className="inline-flex p-1 rounded-full bg-[#F9F6EF] border border-[#E6DAC6] self-start">
+                <button
+                  type="button"
+                  onClick={() => setMapMode('illustrated')}
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+                    mapMode === 'illustrated'
+                      ? 'bg-[#2B1E12] text-white shadow-xs'
+                      : 'text-[#6B5B3E] hover:text-[#2B1E12]'
                   }`}
                 >
-                  <div>
-                    {/* Header badge */}
-                    <div className="flex items-center justify-between mb-4">
-                      <span
-                        className="text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider"
-                        style={{ backgroundColor: `${c.badgeColor}35`, color: '#3D2F1F' }}
+                  <Compass size={13} />
+                  <span>All 3 Centres Map</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMapMode('google')}
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+                    mapMode === 'google'
+                      ? 'bg-[#2B1E12] text-white shadow-xs'
+                      : 'text-[#6B5B3E] hover:text-[#2B1E12]'
+                  }`}
+                >
+                  <MapIcon size={13} />
+                  <span>Live Google Map</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Map Canvas + Active Pin Details */}
+            <div className="grid lg:grid-cols-12 gap-7 items-stretch">
+              {/* Left: Map Visual Stage */}
+              <div className="lg:col-span-8">
+                <AnimatePresence mode="wait">
+                  {mapMode === 'illustrated' ? (
+                    <motion.div
+                      key="illustrated-map"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="relative rounded-[28px] border-2 border-[#E6DAC6] overflow-hidden h-[360px] sm:h-[420px] select-none"
+                      style={{
+                        background:
+                          'radial-gradient(circle at 22% 45%, #DCEBFA 0%, #F7F2E7 42%, #EEF3E6 100%)',
+                      }}
+                    >
+                      {/* Scenic SVG Map Terrain (Gandipet Lake, ORR Arc & Connecting Pebble Trail) */}
+                      <svg
+                        viewBox="0 0 800 460"
+                        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                        preserveAspectRatio="xMidYMid slice"
+                        aria-hidden="true"
                       >
-                        {c.statusBadge}
-                      </span>
-                      <MapPin size={18} className="text-[#8B7355]" />
-                    </div>
-
-                    {/* Centre Name */}
-                    <h3 className="font-display text-2xl font-bold text-[#3D2F1F]">
-                      {c.name}
-                    </h3>
-
-                    {/* Location verbatim from PDF */}
-                    <p className="text-sm font-semibold text-[#8B7355] mt-1 mb-4">
-                      {c.locationName}
-                    </p>
-
-                    <p className="text-xs sm:text-sm text-[#6B5B3E] leading-relaxed mb-6">
-                      {c.description}
-                    </p>
-
-                    {/* Highlights */}
-                    <div className="space-y-2 mb-6">
-                      {c.highlights.map((h) => (
-                        <div key={h} className="flex items-center gap-2 text-xs text-[#6B5B3E]">
-                          <Check size={14} className="text-[#3D6B3E] shrink-0" />
-                          <span>{h}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Timings */}
-                    <div className="p-3 rounded-xl bg-[#F9F6EF] border border-[#D8C9AD]/60 text-xs text-[#8B7355] mb-6 flex items-center gap-2">
-                      <Clock size={14} className="text-[#3D2F1F]" />
-                      <span>{c.timings}</span>
-                    </div>
-                  </div>
-
-                  {/* Actions matching PDF verbatim */}
-                  <div className="pt-4 border-t border-[#D8C9AD]/50 space-y-2.5">
-                    {!isComingSoon ? (
-                      <div className="flex flex-col sm:flex-row gap-2">
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onOpenBooking && onOpenBooking(c.id);
-                          }}
-                          className="flex-1 py-2.5 px-4 rounded-full bg-[#3D2F1F] text-[#F9F6EF] font-semibold text-xs text-center hover:bg-[#2A1F13] transition-colors cursor-pointer"
+                        {/* Gandipet / Osman Sagar water contour on left */}
+                        <path
+                          d="M-30 160 C 55 150, 120 190, 130 250 C 142 320, 75 370, -20 355 Z"
+                          fill="#C7E0F4"
+                          opacity="0.7"
+                        />
+                        <text
+                          x="28"
+                          y="265"
+                          fill="#5B85AA"
+                          fontSize="12"
+                          fontWeight="600"
+                          fontFamily="DM Sans, sans-serif"
+                          opacity="0.85"
                         >
-                          Book a Centre Visit
+                          Gandipet Lake
+                        </text>
+
+                        {/* Soft Green Landscape Zones */}
+                        <ellipse cx="640" cy="120" rx="140" ry="85" fill="#DCE8D2" opacity="0.55" />
+                        <ellipse cx="470" cy="370" rx="160" ry="80" fill="#E6DFC8" opacity="0.45" />
+
+                        {/* Outer Ring Road gentle curved ribbon */}
+                        <path
+                          d="M 140 -10 Q 175 230 390 475"
+                          stroke="#E2D3B8"
+                          strokeWidth="16"
+                          fill="none"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="M 140 -10 Q 175 230 390 475"
+                          stroke="#FFFFFF"
+                          strokeWidth="2"
+                          strokeDasharray="8 8"
+                          fill="none"
+                        />
+
+                        {/* Exploratory Dotted Trail Connecting the 3 Rock Tumblerz Centres */}
+                        <motion.path
+                          d="M 224 220 Q 330 140 448 128 Q 520 230 544 340"
+                          stroke="#9A7B4F"
+                          strokeWidth="3.5"
+                          strokeDasharray="8 8"
+                          fill="none"
+                          initial={{ pathLength: 0.4 }}
+                          animate={{ pathLength: 1 }}
+                          transition={{ duration: 1.2, ease: 'easeOut' }}
+                        />
+
+                        {/* Compass Rose */}
+                        <g transform="translate(730, 60)" opacity="0.6">
+                          <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#D8C9AD" strokeWidth="1.5" />
+                          <text x="-4" y="4" fontSize="11" fontWeight="700" fill="#2B1E12">N</text>
+                        </g>
+                      </svg>
+
+                      {/* Map Watermark Title */}
+                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-[#E6DAC6] text-[11px] font-bold uppercase tracking-wider text-[#7A6349] shadow-xs">
+                        Hyderabad Exploratory Centres
+                      </div>
+
+                      {/* 3 Interactive 3D Location Pins */}
+                      {CENTRES_DATA.centres.map((c) => {
+                        const pos = MAP_META[c.id];
+                        const isSelected = c.id === selectedId;
+                        return (
+                          <motion.button
+                            key={c.id}
+                            type="button"
+                            onClick={() => setSelectedId(c.id)}
+                            animate={{
+                              scale: isSelected ? 1.12 : 1,
+                              y: isSelected ? [0, -6, 0] : 0,
+                            }}
+                            transition={
+                              isSelected
+                                ? { y: { duration: 2.2, repeat: Infinity, ease: 'easeInOut' } }
+                                : { duration: 0.25 }
+                            }
+                            whileHover={{ scale: 1.15 }}
+                            style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                            className="absolute -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center cursor-pointer group"
+                          >
+                            {/* Ping halo for active */}
+                            {isSelected && (
+                              <span
+                                className="absolute top-2 w-12 h-12 rounded-full animate-ping opacity-35 pointer-events-none"
+                                style={{ backgroundColor: c.color }}
+                              />
+                            )}
+
+                            {/* 3D Clay Pin Head */}
+                            <div
+                              className={`relative w-11 h-11 rounded-2xl clay-pebble flex items-center justify-center border-2 transition-all ${
+                                isSelected
+                                  ? 'border-[#2B1E12] shadow-xl'
+                                  : 'border-white shadow-md'
+                              }`}
+                              style={{ backgroundColor: c.color }}
+                            >
+                              <MapPin size={19} className="text-[#2B1E12]" />
+                            </div>
+
+                            {/* Floating Label */}
+                            <div
+                              className={`mt-1.5 px-3 py-1 rounded-full text-[11.5px] font-bold shadow-md whitespace-nowrap transition-all border ${
+                                isSelected
+                                  ? 'bg-[#2B1E12] text-white border-[#2B1E12]'
+                                  : 'bg-white/95 text-[#2B1E12] border-[#E6DAC6]'
+                              }`}
+                            >
+                              {c.name}
+                              {c.comingSoon && (
+                                <span className="ml-1 text-[9.5px] opacity-80">· Soon</span>
+                              )}
+                            </div>
+                          </motion.button>
+                        );
+                      })}
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key={`google-${activeCentre.id}`}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="relative rounded-[28px] border-2 border-[#E6DAC6] overflow-hidden h-[360px] sm:h-[420px] bg-[#F9F6EF]"
+                    >
+                      <iframe
+                        title={`Map of ${activeCentre.venue}`}
+                        src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                          activeMeta.embedQuery
+                        )}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
+                        className="w-full h-full border-0"
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                      />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Right: Selected Centre Spotlight Card */}
+              <div className="lg:col-span-4 flex flex-col">
+                <Tilt3D maxTilt={5} className="rounded-[28px]">
+                  <div className="rounded-[28px] border border-[#E6DAC6] bg-[#F9F6EF] p-6 sm:p-7 h-full flex flex-col justify-between">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeCentre.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.22 }}
+                      >
+                        <DepthLayer z={22}>
+                          <div className="flex items-center justify-between mb-4">
+                            <span
+                              className="px-3.5 py-1 rounded-full clay-pebble text-[11px] font-bold uppercase tracking-wider text-[#2B1E12]"
+                              style={{ backgroundColor: `${activeCentre.color}55` }}
+                            >
+                              {activeCentre.status}
+                            </span>
+                            <span className="text-[11px] font-semibold text-[#8B7355]">
+                              {activeMeta.areaLabel}
+                            </span>
+                          </div>
+
+                          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#2B1E12] mb-1">
+                            {activeCentre.name}
+                          </h2>
+                          <p className="text-[14px] font-semibold text-[#9A7B4F] mb-4">
+                            {activeCentre.venue}
+                          </p>
+
+                          <div className="space-y-3 text-[13.5px] text-[#5C4E38] bg-white rounded-2xl p-4 border border-[#EAE0CF]">
+                            <div className="flex items-start gap-2.5">
+                              <Clock size={15} className="text-[#9A7B4F] shrink-0 mt-0.5" />
+                              <span>{activeMeta.hours}</span>
+                            </div>
+                            <div className="flex items-start gap-2.5">
+                              <MapPin size={15} className="text-[#E9A18A] shrink-0 mt-0.5" />
+                              <span>Hyderabad, Telangana</span>
+                            </div>
+                          </div>
+                        </DepthLayer>
+                      </motion.div>
+                    </AnimatePresence>
+
+                    <DepthLayer z={26} className="mt-6 pt-5 border-t border-[#E2D6C3] space-y-2.5">
+                      <button
+                        type="button"
+                        onClick={() => onOpenBooking?.(activeCentre.id)}
+                        className="w-full py-3 px-5 rounded-full bg-[#2B1E12] text-[#F9F6EF] text-[13.5px] font-semibold tactile-btn-dark flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <Calendar size={14} className="text-[#F2D58A]" />
+                        <span>{activeCentre.comingSoon ? 'Enquire Now' : 'Book a Centre Visit'}</span>
+                      </button>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setMapMode(mapMode === 'illustrated' ? 'google' : 'illustrated')}
+                          className="py-2.5 px-3 rounded-full bg-white border border-[#D8C9AD] text-[#2B1E12] text-[12px] font-semibold hover:bg-[#FFFDF9] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                        >
+                          <MapIcon size={12} />
+                          <span>{mapMode === 'illustrated' ? 'Street Map' : 'Trail Map'}</span>
                         </button>
                         <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            openGoogleMaps(c.mapQuery);
-                          }}
-                          className="py-2.5 px-3 rounded-full border border-[#D8C9AD] hover:bg-[#F9F6EF] text-[#3D2F1F] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                          title="Open Google Maps"
+                          type="button"
+                          onClick={() => openMaps(activeCentre.mapQuery)}
+                          className="py-2.5 px-3 rounded-full bg-white border border-[#D8C9AD] text-[#2B1E12] text-[12px] font-semibold hover:bg-[#FFFDF9] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                         >
-                          <NavIcon size={12} />
-                          <span>Directions</span>
+                          <ExternalLink size={12} />
+                          <span>Google Maps</span>
                         </button>
                       </div>
-                    ) : (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onOpenBooking && onOpenBooking('kismathpur');
-                        }}
-                        className="w-full py-2.5 px-4 rounded-full bg-[#F2D58A] text-[#3D2F1F] font-semibold text-xs text-center hover:bg-[#E8C060] transition-colors cursor-pointer"
-                      >
-                        Enquire Now (Join Waitlist)
-                      </button>
-                    )}
+                    </DepthLayer>
                   </div>
-                </motion.div>
-              </FadeIn>
+                </Tilt3D>
+              </div>
+            </div>
+          </div>
+        </FadeUp>
+
+        {/* Interactive 3D Centre Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
+          {CENTRES_DATA.centres.map((c, i) => {
+            const isSelected = c.id === selectedId;
+            return (
+              <FadeUp key={c.id} delay={i * 0.08}>
+                <Tilt3D maxTilt={7} className="rounded-[32px]">
+                  <div
+                    onClick={() => setSelectedId(c.id)}
+                    className={`clay-card rounded-[32px] border-2 overflow-hidden bg-white flex flex-col h-full cursor-pointer transition-all ${
+                      isSelected
+                        ? 'border-[#2B1E12] ring-4 ring-[#F2D58A]/30'
+                        : 'border-[#E6DAC6]'
+                    }`}
+                  >
+                    <div className="h-2.5 w-full" style={{ backgroundColor: c.color }} />
+
+                    <div className="p-7 sm:p-8 flex flex-col flex-1 justify-between">
+                      <DepthLayer z={24}>
+                        <div className="flex items-center justify-between mb-6">
+                          <span
+                            className="text-[11px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full clay-pebble"
+                            style={{ backgroundColor: `${c.color}40`, color: '#2B1E12' }}
+                          >
+                            {c.status}
+                          </span>
+                          <div
+                            className="w-10 h-10 rounded-2xl flex items-center justify-center border border-[#E6DAC6]"
+                            style={{ backgroundColor: `${c.color}20` }}
+                          >
+                            <MapPin size={17} className="text-[#2B1E12]" />
+                          </div>
+                        </div>
+
+                        <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#2B1E12] mb-1.5">
+                          {c.name}
+                        </h2>
+                        <p className="text-[14px] font-semibold text-[#9A7B4F] mb-5">{c.venue}</p>
+
+                        <div className="rounded-2xl bg-[#F9F6EF] border border-[#EFE5D4] p-4 text-[13px] text-[#5C4E38]">
+                          {c.comingSoon
+                            ? 'Enquire Now — visits available once the centre opens.'
+                            : 'Open morning visits available Monday to Friday, 9:00 AM–12:00 PM.'}
+                        </div>
+                      </DepthLayer>
+
+                      <DepthLayer z={28} className="mt-8 pt-6 border-t border-[#EFE7D8] flex flex-wrap gap-2.5">
+                        {!c.comingSoon ? (
+                          <>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onOpenBooking?.(c.id);
+                              }}
+                              className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-full bg-[#2B1E12] text-[#F9F6EF] text-[13px] font-semibold tactile-btn-dark cursor-pointer whitespace-nowrap"
+                            >
+                              <Calendar size={13} className="text-[#F2D58A]" />
+                              <span>Book a Centre Visit</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openMaps(c.mapQuery);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-[#D8C9AD] bg-white text-[#2B1E12] text-[13px] font-semibold hover:bg-[#F9F6EF] transition-colors cursor-pointer whitespace-nowrap"
+                            >
+                              <NavIcon size={13} />
+                              <span>Get Directions</span>
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onOpenBooking?.('kismathpur');
+                            }}
+                            className="w-full py-3 rounded-full bg-[#F2D58A] text-[#2B1E12] text-[13px] font-bold tactile-btn-butter cursor-pointer"
+                          >
+                            Enquire Now
+                          </button>
+                        )}
+                      </DepthLayer>
+                    </div>
+                  </div>
+                </Tilt3D>
+              </FadeUp>
             );
           })}
         </div>
 
-        {/* Quick Help Banner */}
-        <FadeIn delay={0.25}>
-          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D8C9AD] flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-2xl bg-[#E9A18A]/20 flex items-center justify-center text-[#E9A18A] shrink-0">
-                <MapPin size={20} />
-              </span>
-              <div>
-                <h4 className="font-display font-bold text-base text-[#3D2F1F]">
-                  Not sure which centre is closest to you?
-                </h4>
-                <p className="text-xs text-[#8B7355] mt-0.5">
-                  Our team can recommend the most convenient location and answer any questions about our spaces.
-                </p>
-              </div>
+        {/* Help Card */}
+        <FadeUp delay={0.1}>
+          <div className="clay-card rounded-[28px] border border-[#E6DAC6] bg-[#F9F6EF] p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div>
+              <h3 className="font-display font-bold text-xl text-[#2B1E12] mb-1">
+                We invite you to experience Rock Tumblerz in person.
+              </h3>
+              <p className="text-[14px] text-[#5C4E38]">
+                Step into our open playscape, meet our educators and discover our learning environment.
+              </p>
             </div>
             <button
-              onClick={() => onOpenBooking && onOpenBooking('nanakramguda')}
-              className="px-6 py-2.5 rounded-full border border-[#3D2F1F] text-[#3D2F1F] font-semibold text-xs hover:bg-[#3D2F1F] hover:text-white transition-all shrink-0 cursor-pointer"
+              type="button"
+              onClick={() => onOpenBooking?.('nanakramguda')}
+              className="shrink-0 px-6 py-3 rounded-full bg-[#2B1E12] text-[#F9F6EF] text-[13px] font-semibold tactile-btn-dark cursor-pointer whitespace-nowrap"
             >
-              Contact Centres Team
+              Book a Centre Visit
             </button>
           </div>
-        </FadeIn>
-
+        </FadeUp>
       </div>
     </section>
   );

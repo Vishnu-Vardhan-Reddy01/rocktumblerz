@@ -5,10 +5,17 @@ import { X, Calendar, MapPin, Clock, CheckCircle2, Sparkles, User, Mail, Phone, 
 const DEFAULT_RECIPIENT_EMAIL = 'hello@rocktumblerz.com';
 
 export default function BookingModal({ isOpen, onClose, initialCentre = 'nanakramguda', recipientEmail = DEFAULT_RECIPIENT_EMAIL }) {
-  const [centre, setCentre] = useState(initialCentre);
+  const [centreOverride, setCentreOverride] = useState(null);
+  const centre = centreOverride ?? initialCentre;
+  const setCentre = (val) => setCentreOverride(val);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const handleClose = () => {
+    setCentreOverride(null);
+    onClose();
+  };
   const [formData, setFormData] = useState({
     parentName: '',
     childName: '',
@@ -87,7 +94,7 @@ Notes: ${formData.notes || 'None'}`;
 
   const handleReset = () => {
     setSubmitted(false);
-    onClose();
+    handleClose();
   };
 
   return (
@@ -101,7 +108,7 @@ Notes: ${formData.notes || 'None'}`;
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             className="fixed inset-0 bg-[#3D2F1F]/60 backdrop-blur-sm"
-            onClick={onClose}
+            onClick={handleClose}
           />
 
           {/* Modal Container */}
@@ -117,7 +124,7 @@ Notes: ${formData.notes || 'None'}`;
 
             {/* Close button */}
             <button
-              onClick={onClose}
+              onClick={handleClose}
               className="absolute top-5 right-5 sm:top-6 sm:right-6 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 border border-[#D8C9AD]/60 flex items-center justify-center text-[#3D2F1F] hover:bg-white hover:scale-105 transition-all shadow-sm cursor-pointer"
               aria-label="Close modal"
             >

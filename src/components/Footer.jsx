@@ -1,240 +1,130 @@
+import { Link } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
+import { RockTumblerzLogo } from './Playful3D';
+import { BRAND } from '../data/content';
 
 export default function Footer({ onOpenBooking }) {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleNavClick = (href) => {
-    const el = document.querySelector(href);
-    if (el) {
-      const yOffset = -70;
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <footer className="bg-[#3D2F1F] text-[#D8C9AD] pt-16 pb-12 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
-          
-          {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-3">
-              <FooterLogo />
-              <div>
-                <h3 className="font-display text-2xl font-bold text-white tracking-tight">
-                  ROCK TUMBLERZ
-                </h3>
-                <p className="text-xs font-semibold tracking-wider uppercase text-[#B9A17D]">
-                  Exploratory Studio for Toddlers
-                </p>
-              </div>
-            </div>
+    <footer className="bg-[#2B1E12] text-[#D8C9AD] pt-16 pb-24 lg:pb-10 relative overflow-hidden">
+      {/* Subtle warm top accent */}
+      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#E9A18A] via-[#F2D58A] to-[#A8B99A]" />
 
-            <p className="text-xs sm:text-sm text-[#D8C9AD]/80 leading-relaxed max-w-sm">
-              A movement-led preschool where the freedom of play and the purpose of teaching come together through open playscapes and imaginative Learning Worlds.
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+          {/* Brand */}
+          <div className="lg:col-span-5 space-y-5">
+            <Link to="/" className="inline-block">
+              <RockTumblerzLogo size={38} darkText={false} />
+            </Link>
+
+            <p className="text-[13.5px] text-[#D8C9AD]/80 leading-[1.75] max-w-sm">
+              Rock Tumblerz is a movement-led preschool where the freedom of play and the
+              purpose of teaching come together through open playscapes and imaginative Learning Worlds.
             </p>
 
-            <div className="pt-2 text-xs text-[#F2D58A] font-semibold">
-              Movement is the Curriculum. Readiness Before Academics.
-            </div>
+            <p className="text-[12.5px] font-semibold text-[#F2D58A] italic">
+              {BRAND.mantra}
+            </p>
 
-            <div className="pt-2">
-              <button
-                onClick={() => onOpenBooking && onOpenBooking('nanakramguda')}
-                className="px-5 py-2.5 rounded-full bg-[#F2D58A] text-[#3D2F1F] font-semibold text-xs hover:bg-[#E8C060] transition-colors cursor-pointer"
-              >
-                Book a Centre Visit
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => onOpenBooking?.('nanakramguda')}
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F2D58A] text-[#2B1E12] text-[13px] font-bold tactile-btn-butter cursor-pointer"
+            >
+              Book a Centre Visit
+            </button>
           </div>
 
-          {/* Quick Links Column */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="font-display font-bold text-sm text-white uppercase tracking-wider">
-              Explore Studio
-            </h4>
-            <ul className="space-y-2 text-xs sm:text-sm">
-              <li>
-                <a
-                  href="#philosophy"
-                  onClick={(e) => { e.preventDefault(); handleNavClick('#philosophy'); }}
-                  className="hover:text-white transition-colors"
-                >
-                  Our Philosophy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#movement"
-                  onClick={(e) => { e.preventDefault(); handleNavClick('#movement'); }}
-                  className="hover:text-white transition-colors"
-                >
-                  Why Movement Matters
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#foundations"
-                  onClick={(e) => { e.preventDefault(); handleNavClick('#foundations'); }}
-                  className="hover:text-white transition-colors"
-                >
-                  Six Foundations
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#child-report"
-                  onClick={(e) => { e.preventDefault(); handleNavClick('#child-report'); }}
-                  className="hover:text-white transition-colors"
-                >
-                  Child Understanding Report
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#daily-rhythm"
-                  onClick={(e) => { e.preventDefault(); handleNavClick('#daily-rhythm'); }}
-                  className="hover:text-white transition-colors"
-                >
-                  A Morning at Rock Tumblerz
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#people"
-                  onClick={(e) => { e.preventDefault(); handleNavClick('#people'); }}
-                  className="hover:text-white transition-colors"
-                >
-                  People & Expertise
-                </a>
-              </li>
+          {/* Explore Pages */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9A17D]">Explore Pages</h4>
+            <ul className="space-y-2.5 text-[13.5px]">
+              {[
+                ['Home', '/'],
+                ['Our Philosophy', '/philosophy'],
+                ['Why Movement Matters', '/movement'],
+                ['Growing in Every Way', '/curriculum'],
+                ['A Morning at Rock Tumblerz', '/day'],
+                ['People & Expertise', '/people'],
+                ['Our Centres', '/centres'],
+                ['Admissions', '/admissions'],
+                ['Frequently Asked Questions', '/faq'],
+              ].map(([label, to]) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    className="text-[#D8C9AD]/75 hover:text-white transition-colors"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Admissions & Info Column */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="font-display font-bold text-sm text-white uppercase tracking-wider">
-              Admissions
-            </h4>
-            <ul className="space-y-2 text-xs sm:text-sm">
-              <li>
-                <a
-                  href="#admissions"
-                  onClick={(e) => { e.preventDefault(); handleNavClick('#admissions'); }}
-                  className="hover:text-white transition-colors"
-                >
-                  Programme at a Glance
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#admissions"
-                  onClick={(e) => { e.preventDefault(); handleNavClick('#admissions'); }}
-                  className="hover:text-white transition-colors"
-                >
-                  Gradual Transition Pace
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#faq"
-                  onClick={(e) => { e.preventDefault(); handleNavClick('#faq'); }}
-                  className="hover:text-white transition-colors"
-                >
-                  Frequently Asked Questions
-                </a>
-              </li>
-              <li>
-                <span className="text-[#8B7355] block pt-2 text-[11px] uppercase tracking-wider font-semibold">
-                  Hours:
-                </span>
-                <span className="text-[#D8C9AD] text-xs">Mon–Fri: 9:00 AM – 12:00 PM</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Centres in Hyderabad Column */}
-          <div className="lg:col-span-4 space-y-3">
-            <h4 className="font-display font-bold text-sm text-white uppercase tracking-wider">
-              Our Hyderabad Centres
-            </h4>
-            <div className="space-y-3 text-xs sm:text-sm">
-              <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-white">Nanakramguda</span>
-                  <span className="text-[10px] bg-[#A8B99A]/20 text-[#A8B99A] px-2 py-0.5 rounded-full font-bold">Open</span>
+          {/* Centres */}
+          <div className="lg:col-span-4 space-y-4">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9A17D]">Our Centres</h4>
+            <div className="space-y-3">
+              {[
+                { name: 'Nanakramguda', at: 'Rock Tumblerz at Kidz District', status: 'Open', color: '#A8B99A' },
+                { name: 'Kokapet', at: 'Rock Tumblerz at Peekazoo', status: 'Open', color: '#E9A18A' },
+                { name: 'Kismathpur', at: 'Rock Tumblerz at Play Panda', status: 'Coming Soon', color: '#F2D58A' },
+              ].map((c) => (
+                <div key={c.name} className="flex items-center justify-between py-2.5 border-b border-white/10">
+                  <div>
+                    <div className="text-[13.5px] font-semibold text-white">{c.name}</div>
+                    <div className="text-[12px] text-[#D8C9AD]/65">{c.at}</div>
+                  </div>
+                  <span
+                    className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shrink-0"
+                    style={{ backgroundColor: `${c.color}25`, color: c.color }}
+                  >
+                    {c.status}
+                  </span>
                 </div>
-                <p className="text-[#D8C9AD]/80 text-xs mt-0.5">Rock Tumblerz at Kidz District</p>
-              </div>
+              ))}
+            </div>
 
-              <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-white">Kokapet</span>
-                  <span className="text-[10px] bg-[#E9A18A]/20 text-[#E9A18A] px-2 py-0.5 rounded-full font-bold">Open</span>
-                </div>
-                <p className="text-[#D8C9AD]/80 text-xs mt-0.5">Rock Tumblerz at Peekazoo</p>
-              </div>
-
-              <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-white">Kismathpur</span>
-                  <span className="text-[10px] bg-[#F2D58A]/20 text-[#F2D58A] px-2 py-0.5 rounded-full font-bold">Coming Soon</span>
-                </div>
-                <p className="text-[#D8C9AD]/80 text-xs mt-0.5">Rock Tumblerz at Play Panda</p>
-              </div>
+            <div className="pt-2 space-y-1 text-[12.5px] text-[#D8C9AD]/70">
+              <div>{BRAND.scheduleShort}</div>
+              <a href={`mailto:${BRAND.email}`} className="hover:text-white transition-colors inline-block">
+                {BRAND.email}
+              </a>
             </div>
           </div>
 
         </div>
 
-        {/* Educational References Bar from PDF */}
-        <div className="py-6 border-b border-white/10 text-xs text-[#D8C9AD]/60 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="font-semibold text-white/80">Educational & Research References:</span>
+        {/* References */}
+        <div className="py-5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11.5px] text-[#D8C9AD]/55">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="font-semibold text-white/70">References:</span>
             <span>American Academy of Pediatrics — The Power of Play</span>
-            <span>•</span>
-            <span>National Education Policy (NEP 2020)</span>
-            <span>•</span>
-            <span>NCERT National Curriculum Framework for Foundational Stage</span>
+            <span className="hidden sm:inline">·</span>
+            <span>National Education Policy 2020</span>
+            <span className="hidden sm:inline">·</span>
+            <span>NCERT NCF-FS</span>
           </div>
           <button
+            type="button"
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 text-xs text-[#F2D58A] hover:underline cursor-pointer"
+            className="flex items-center gap-1.5 text-[#F2D58A] hover:text-white transition-colors cursor-pointer"
           >
-            <span>Back to top</span>
-            <ArrowUp size={14} />
+            Back to top
+            <ArrowUp size={13} />
           </button>
         </div>
 
-        {/* Copyright & Disclaimer */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#D8C9AD]/50 gap-3">
-          <p>© {new Date().getFullYear()} Rock Tumblerz. All rights reserved. Exploratory Studio for Toddlers (Ages 1–4).</p>
-          <p className="italic">
-            "Because preparing children for school should never mean rushing them through childhood."
-          </p>
+        {/* Bottom */}
+        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11.5px] text-[#D8C9AD]/45">
+          <p>© {new Date().getFullYear()} Rock Tumblerz — An Exploratory Studio for Toddlers.</p>
+          <p className="italic">“Because preparing children for school should never mean rushing them through childhood.”</p>
         </div>
-
       </div>
     </footer>
-  );
-}
-
-function FooterLogo() {
-  return (
-    <svg width="40" height="40" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <ellipse cx="18" cy="18" rx="16" ry="15" fill="#E8D5B5" opacity="0.2" />
-      <circle cx="11" cy="12" r="4.5" fill="#E9A18A" />
-      <circle cx="21" cy="9" r="4" fill="#F2D58A" />
-      <circle cx="27" cy="16" r="4" fill="#A8B99A" />
-      <circle cx="24" cy="25" r="3.5" fill="#E9A18A" opacity="0.8" />
-      <text x="9" y="27" fontFamily="Playfair Display, Georgia, serif" fontSize="19" fontWeight="700" fill="#F9F6EF">
-        R
-      </text>
-    </svg>
   );
 }

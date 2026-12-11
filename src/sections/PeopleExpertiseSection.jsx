@@ -1,192 +1,124 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'motion/react';
-import { GraduationCap, Award, Users, CheckCircle } from 'lucide-react';
-
-function FadeIn({ children, delay = 0, className = '' }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-50px' });
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-const advisors = [
-  {
-    name: 'Dr. Ritika Srivastava',
-    role: 'Early Childhood Education Consultant',
-    advisoryFocus: 'Teaching practices, educator development and age-appropriate learning experiences.',
-    contribution: 'Contributing expertise in early-childhood education to strengthen our teaching practices, educator training and the design of age-appropriate learning experiences.',
-    icon: GraduationCap,
-    badgeColor: '#E9A18A',
-  },
-  {
-    name: 'Dr. Saroj Arya',
-    role: 'Child Development & Inclusion Advisor',
-    advisoryFocus: 'Child development, individual developmental differences and inclusive learning.',
-    contribution: 'Bringing expertise in child development, developmental psychology and inclusive education to deepen our understanding of children\'s individual developmental needs and support more responsive, inclusive learning experiences.',
-    icon: Award,
-    badgeColor: '#A8B99A',
-  },
-];
+import { GraduationCap, HeartHandshake, Sparkles } from 'lucide-react';
+import { PEOPLE_DATA } from '../data/content';
+import {
+  FadeUp,
+  Tilt3D,
+  DepthLayer,
+  SectionEyebrow,
+  FloatingPebblesStage,
+} from '../components/Playful3D';
 
 export default function PeopleExpertiseSection() {
   return (
-    <section id="people" className="py-20 lg:py-28 bg-[#F9F6EF] relative overflow-hidden">
-      {/* Ambient background decoration */}
-      <div className="absolute top-1/4 right-0 w-80 h-80 rounded-full bg-[#E9A18A]/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-0 w-96 h-96 rounded-full bg-[#F2D58A]/12 blur-3xl pointer-events-none" />
+    <section id="people" className="relative bg-[#F9F6EF] pt-28 sm:pt-32 pb-20 lg:pb-28 overflow-hidden">
+      <FloatingPebblesStage />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
-        
-        {/* Header from PDF */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <FadeIn>
-            <span className="inline-block text-[11px] font-bold tracking-[0.25em] uppercase text-[#B9A17D] mb-3">
-              People & Expertise
-            </span>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#3D2F1F] leading-tight tracking-tight">
-              Thoughtful education begins with thoughtful people.
-            </h2>
-          </FadeIn>
-          <FadeIn delay={0.2}>
-            <p className="mt-4 text-base sm:text-lg text-[#6B5B3E] leading-relaxed">
-              At Rock Tumblerz, our movement-led educational approach is strengthened by expertise in early-childhood education and child development. We bring together professional knowledge, thoughtful teaching practices and a deeper understanding of how young children grow, learn and develop.
-            </p>
-          </FadeIn>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        <FadeUp>
+          <SectionEyebrow label={PEOPLE_DATA.label} color="#E9A18A" />
+        </FadeUp>
+
+        {/* Headline */}
+        <div className="max-w-3xl mb-14">
+          <FadeUp delay={0.05}>
+            <h1 className="font-display text-[2.3rem] sm:text-[3.1rem] lg:text-[3.5rem] font-bold text-[#2B1E12] leading-[1.08] tracking-tight">
+              {PEOPLE_DATA.headline}
+            </h1>
+          </FadeUp>
+          <FadeUp delay={0.1}>
+            <div className="mt-6 space-y-4 text-[15.5px] text-[#5C4E38] leading-[1.82]">
+              {PEOPLE_DATA.paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          </FadeUp>
         </div>
 
-        {/* Academic & Developmental Advisors */}
-        <div className="mb-14">
-          <FadeIn>
-            <div className="flex items-center gap-2 mb-6">
-              <span className="h-2 w-2 rounded-full bg-[#3D2F1F]" />
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-[#3D2F1F]">
-                Academic & Developmental Expertise
-              </h3>
-            </div>
-          </FadeIn>
+        {/* Academic & Developmental Expertise */}
+        <FadeUp delay={0.08}>
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#9A7B4F] mb-6">
+            Academic & Developmental Expertise
+          </p>
+        </FadeUp>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {advisors.map((adv, i) => {
-              const Icon = adv.icon;
-              return (
-                <FadeIn key={adv.name} delay={i * 0.1}>
-                  <motion.div
-                    whileHover={{ y: -6, boxShadow: '0 16px 36px rgba(61,47,31,0.08)' }}
-                    transition={{ type: 'spring', stiffness: 350, damping: 24 }}
-                    className="p-7 sm:p-8 rounded-3xl bg-white border border-[#D8C9AD] shadow-sm flex flex-col justify-between h-full"
-                  >
-                    <div>
-                      {/* Avatar header */}
-                      <div className="flex items-start gap-4 mb-5">
-                        <div
-                          className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-xs"
-                          style={{ backgroundColor: `${adv.badgeColor}35`, color: '#3D2F1F' }}
-                        >
-                          <Icon size={26} />
-                        </div>
-                        <div>
-                          <h4 className="font-display font-bold text-xl text-[#3D2F1F]">
-                            {adv.name}
-                          </h4>
-                          <p className="text-xs sm:text-sm font-semibold text-[#8B7355] mt-0.5">
-                            {adv.role}
-                          </p>
-                        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
+          {PEOPLE_DATA.advisors.map((adv, i) => (
+            <FadeUp key={adv.name} delay={i * 0.08}>
+              <Tilt3D maxTilt={6} className="rounded-[32px]">
+                <div className="clay-card rounded-[32px] border border-[#E6DAC6] bg-white p-8 sm:p-10 h-full flex flex-col justify-between">
+                  <DepthLayer z={24}>
+                    <div className="flex items-center justify-between mb-6">
+                      <div
+                        className="w-14 h-14 rounded-2xl clay-pebble flex items-center justify-center text-[#2B1E12]"
+                        style={{ backgroundColor: `${adv.color}55` }}
+                      >
+                        {i === 0 ? <GraduationCap size={24} /> : <HeartHandshake size={24} />}
                       </div>
-
-                      {/* Advisory Focus */}
-                      <div className="p-4 rounded-2xl bg-[#F5F0E7]/70 border border-[#D8C9AD]/60 mb-4 text-xs sm:text-sm">
-                        <span className="font-bold text-[#3D2F1F] block mb-1 uppercase tracking-wider text-[10px]">
-                          Advisory Focus:
-                        </span>
-                        <p className="text-[#6B5B3E] leading-relaxed">{adv.advisoryFocus}</p>
-                      </div>
-
-                      {/* Contribution */}
-                      <div className="text-xs sm:text-sm text-[#6B5B3E] leading-relaxed">
-                        <span className="font-semibold text-[#3D2F1F]">Contribution: </span>
-                        {adv.contribution}
-                      </div>
+                      <span
+                        className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#2B1E12]"
+                        style={{ backgroundColor: `${adv.color}30` }}
+                      >
+                        Advisor
+                      </span>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-[#D8C9AD]/40 flex items-center gap-2 text-xs text-[#8B7355]">
-                      <CheckCircle size={14} className="text-[#3D6B3E]" />
-                      <span>Guiding curriculum architecture & educator training</span>
-                    </div>
-                  </motion.div>
-                </FadeIn>
-              );
-            })}
-          </div>
+                    <h2 className="font-display font-bold text-2xl text-[#2B1E12] mb-1">
+                      {adv.name}
+                    </h2>
+                    <p className="text-[13.5px] font-semibold text-[#9A7B4F] mb-5">{adv.role}</p>
+                    <p className="text-[14.5px] text-[#5C4E38] leading-[1.8]">{adv.desc}</p>
+                  </DepthLayer>
+
+                  <DepthLayer z={26} className="mt-6 pt-5 border-t border-[#EFE7D8]">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A7B4F] mb-1">
+                      Advisory Focus
+                    </p>
+                    <p className="text-[13.5px] font-medium text-[#2B1E12]">{adv.focus}</p>
+                  </DepthLayer>
+                </div>
+              </Tilt3D>
+            </FadeUp>
+          ))}
         </div>
 
-        {/* Our Educators Feature Card from PDF */}
-        <FadeIn delay={0.2}>
-          <div className="bg-gradient-to-br from-white via-[#F9F6EF] to-[#F5F0E7] rounded-3xl p-8 sm:p-12 border-2 border-[#D8C9AD] shadow-sm">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              
-              <div className="lg:col-span-8 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A8B99A]/20 text-[#3D2F1F] text-xs font-semibold">
-                  <Users size={14} className="text-[#3D6B3E]" />
-                  In the Studio Daily
+        {/* Our Educators 3D Feature */}
+        <FadeUp delay={0.1}>
+          <Tilt3D maxTilt={4} className="rounded-[34px]">
+            <div className="clay-card rounded-[34px] border border-[#E6DAC6] bg-white p-8 sm:p-12">
+              <div className="grid lg:grid-cols-12 gap-10 items-center">
+                <div className="lg:col-span-7">
+                  <DepthLayer z={22}>
+                    <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#9A7B4F] mb-3">
+                      <Sparkles size={13} className="text-[#E9A18A]" />
+                      <span>Everyday Studio Guidance</span>
+                    </div>
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#2B1E12] mb-4">
+                      {PEOPLE_DATA.educators.title}
+                    </h2>
+                    <div className="space-y-4 text-[15px] text-[#5C4E38] leading-[1.82]">
+                      <p className="font-semibold text-[#2B1E12]">{PEOPLE_DATA.educators.lead}</p>
+                      {PEOPLE_DATA.educators.paragraphs.map((p, idx) => (
+                        <p key={idx}>{p}</p>
+                      ))}
+                    </div>
+                  </DepthLayer>
                 </div>
 
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#3D2F1F]">
-                  Our Educators
-                </h3>
-
-                <p className="text-base sm:text-lg text-[#3D2F1F] font-medium leading-relaxed">
-                  Our educators bring the Rock Tumblerz philosophy to life every morning.
-                </p>
-
-                <p className="text-sm sm:text-base text-[#6B5B3E] leading-relaxed">
-                  Through careful observation, meaningful interactions and purposeful guidance, they support children as they explore, experiment, communicate and develop new abilities.
-                </p>
-
-                <p className="text-sm sm:text-base text-[#6B5B3E] leading-relaxed">
-                  Ongoing training, professional guidance and reflective teaching practices help ensure that our educational approach is thoughtfully carried into everyday experiences across our centres.
-                </p>
-              </div>
-
-              <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#D8C9AD] shadow-xs space-y-3">
-                <h4 className="font-display font-bold text-sm text-[#3D2F1F] uppercase tracking-wider text-[11px]">
-                  Educator Commitments
-                </h4>
-                <div className="space-y-2 text-xs text-[#6B5B3E]">
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#E9A18A] mt-1.5 shrink-0" />
-                    <span>Observe first, step in with intentional language</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#F2D58A] mt-1.5 shrink-0" />
-                    <span>Respect each child's individual pace & temperament</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#A8B99A] mt-1.5 shrink-0" />
-                    <span>Encourage trial & error rather than rushing to solve</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3D2F1F] mt-1.5 shrink-0" />
-                    <span>Reflective teaching logs & parent communication</span>
-                  </div>
+                <div className="lg:col-span-5">
+                  <DepthLayer z={30}>
+                    <div className="rounded-[26px] overflow-hidden border-2 border-[#EFE5D4] shadow-md aspect-[4/3]">
+                      <img
+                        src="/assets/child-hero-img.png"
+                        alt="Educators supporting toddlers during discovery"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </DepthLayer>
                 </div>
               </div>
-
             </div>
-          </div>
-        </FadeIn>
-
+          </Tilt3D>
+        </FadeUp>
       </div>
     </section>
   );
