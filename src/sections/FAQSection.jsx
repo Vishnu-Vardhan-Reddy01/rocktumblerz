@@ -7,6 +7,7 @@ import {
   SectionEyebrow,
   FloatingPebblesStage,
 } from '../components/Playful3D';
+import { ButterflyDrift } from '../components/CompanionWorld';
 
 export default function FAQSection() {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -20,19 +21,22 @@ export default function FAQSection() {
   const toggle = (id) => setOpenId((prev) => (prev === id ? null : id));
 
   return (
-    <section id="faq" className="relative bg-[#FFFDF9] pt-28 sm:pt-32 pb-20 lg:pb-28 overflow-hidden">
+    <section id="faq" className="relative bg-[#FFFFFF] pt-28 sm:pt-32 pb-20 lg:pb-28 overflow-hidden">
       <FloatingPebblesStage />
 
       <div className="max-w-4xl mx-auto px-5 sm:px-8 relative z-10">
         <FadeUp>
-          <SectionEyebrow label="Frequently Asked Questions" color="#E9A18A" />
+          <div className="flex items-center justify-between gap-4">
+            <SectionEyebrow label="Frequently Asked Questions" color="#BF440F" />
+            <ButterflyDrift size={40} delay={0.4} className="hidden sm:block mb-4" />
+          </div>
         </FadeUp>
 
         <FadeUp delay={0.05}>
-          <h1 className="font-display text-[2.3rem] sm:text-[3.1rem] font-bold text-[#2B1E12] leading-[1.1] tracking-tight mb-5">
+          <h1 className="font-display text-[2.3rem] sm:text-[3.1rem] font-bold text-[#342213] leading-[1.1] tracking-tight mb-5">
             Frequently Asked Questions
           </h1>
-          <p className="text-[15.5px] text-[#5C4E38] leading-relaxed mb-8">
+          <p className="text-[15.5px] text-[#55534E] leading-relaxed mb-8">
             Explore answers about our philosophy, movement-led approach, school readiness, and how we observe each child.
           </p>
         </FadeUp>
@@ -55,13 +59,13 @@ export default function FAQSection() {
                     if (first) setOpenId(first.id);
                   }}
                   className={`relative px-4 py-2 rounded-full text-[12px] sm:text-[12.5px] font-semibold transition-colors cursor-pointer ${
-                    active ? 'text-[#2B1E12]' : 'text-[#6B5B3E] hover:text-[#2B1E12] bg-[#F9F6EF] border border-[#E6DAC6]'
+                    active ? 'text-[#342213]' : 'text-[#55534E] hover:text-[#342213] bg-[#FFFFFF] border border-[#F6E7D5]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="faq-cat-pill"
-                      className="absolute inset-0 rounded-full bg-[#F2D58A] border border-[#DFBE68] shadow-xs"
+                      className="absolute inset-0 rounded-full bg-[#BF440F] border border-[#BF440F] shadow-xs"
                       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
                     />
                   )}
@@ -81,7 +85,7 @@ export default function FAQSection() {
                 key={faq.id}
                 layout
                 className={`clay-card rounded-[26px] border transition-colors ${
-                  isOpen ? 'border-[#2B1E12] bg-white' : 'border-[#E6DAC6] bg-white/90 hover:bg-white'
+                  isOpen ? 'border-[#342213] bg-white' : 'border-[#F6E7D5] bg-white/90 hover:bg-white'
                 }`}
               >
                 <button
@@ -91,19 +95,19 @@ export default function FAQSection() {
                   aria-expanded={isOpen}
                 >
                   <div className="space-y-1.5">
-                    <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#9A7B4F]">
+                    <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#BF440F]">
                       {faq.category}
                     </span>
-                    <h2 className="font-display font-bold text-[1.05rem] sm:text-[1.15rem] text-[#2B1E12] leading-snug">
+                    <h2 className="font-display font-bold text-[1.05rem] sm:text-[1.15rem] text-[#342213] leading-snug">
                       {faq.q}
                     </h2>
                   </div>
                   <span
-                    className={`w-9 h-9 rounded-full bg-[#F9F6EF] border border-[#E6DAC6] flex items-center justify-center shrink-0 mt-1 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 bg-[#F2D58A]/40' : ''
+                    className={`w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#F6E7D5] flex items-center justify-center shrink-0 mt-1 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 bg-[#BF440F]/40' : ''
                     }`}
                   >
-                    <ChevronDown size={16} className="text-[#2B1E12]" />
+                    <ChevronDown size={16} className="text-[#342213]" />
                   </span>
                 </button>
 
@@ -116,29 +120,29 @@ export default function FAQSection() {
                       transition={{ duration: 0.25, ease: 'easeOut' }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-6 pt-1 border-t border-[#F0E8DA] space-y-3.5 text-[14.5px] text-[#5C4E38] leading-[1.82]">
+                      <div className="px-6 pb-6 pt-1 border-t border-[#F6E7D5] space-y-3.5 text-[14.5px] text-[#55534E] leading-[1.82]">
                         {faq.paragraphs.map((p, idx) => (
                           <p key={idx}>{p}</p>
                         ))}
 
                         {faq.takeaway && (
-                          <div className="p-4 rounded-2xl bg-[#F9F6EF] border border-[#E6DAC6] flex items-start gap-2.5">
-                            <Sparkles size={15} className="text-[#E9A18A] shrink-0 mt-0.5" />
-                            <p className="font-semibold text-[#2B1E12] text-[14px]">
+                          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#F6E7D5] flex items-start gap-2.5">
+                            <Sparkles size={15} className="text-[#BF440F] shrink-0 mt-0.5" />
+                            <p className="font-semibold text-[#342213] text-[14px]">
                               {faq.takeaway}
                             </p>
                           </div>
                         )}
 
                         {faq.reference && (
-                          <p className="flex items-center gap-2 text-[12.5px] italic text-[#8B7355] pt-1">
-                            <BookMarked size={13} className="text-[#9A7B4F] shrink-0" />
+                          <p className="flex items-center gap-2 text-[12.5px] italic text-[#55534E] pt-1">
+                            <BookMarked size={13} className="text-[#BF440F] shrink-0" />
                             <span>{faq.reference}</span>
                           </p>
                         )}
 
                         {faq.note && (
-                          <p className="text-[12px] italic text-[#8B7355] bg-[#F5F0E7] p-3 rounded-xl">
+                          <p className="text-[12px] italic text-[#55534E] bg-[#F6E7D5] p-3 rounded-xl">
                             {faq.note}
                           </p>
                         )}

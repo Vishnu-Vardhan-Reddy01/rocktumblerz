@@ -1,242 +1,164 @@
-import { useState, useEffect } from 'react';
+import { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sun, Play, Pause, Calendar } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { MORNING_RHYTHM } from '../data/content';
-import {
-  FadeUp,
-  Tilt3D,
-  DepthLayer,
-  SectionEyebrow,
-  FloatingPebblesStage,
-} from '../components/Playful3D';
+import { FadeUp, FloatingPebblesStage } from '../components/Playful3D';
+import { OrangeStoneWave, TimelineScrollCompanion } from '../components/CompanionWorld';
 
-export default function DailyRhythmSection({ onOpenBooking }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(false);
-
+export default function DailyRhythmSection() {
+  const [selectedIndex, setSelectedIndex] = useState(null);
+  const timelineRef = useRef(null);
   const slots = MORNING_RHYTHM.slots;
-  const activeSlot = slots[activeIndex];
-
-  useEffect(() => {
-    if (!autoPlay) return;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % slots.length);
-    }, 3200);
-    return () => clearInterval(timer);
-  }, [autoPlay, slots.length]);
-
-  const progressPct = ((activeIndex + 1) / slots.length) * 100;
 
   return (
-    <section id="daily-rhythm" className="relative bg-[#FFFDF9] pt-28 sm:pt-32 pb-20 lg:pb-28 overflow-hidden">
+    <section id="daily-rhythm" className="relative bg-[#FFFFFF] pt-28 sm:pt-32 overflow-hidden">
       <FloatingPebblesStage />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+      {/* Header */}
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 pb-14 sm:pb-16 text-center relative z-10">
         <FadeUp>
-          <SectionEyebrow label={MORNING_RHYTHM.label} color="#F2D58A" />
+          <h1 className="font-display text-[2.45rem] sm:text-[3.35rem] lg:text-[3.85rem] font-bold text-[#342213] leading-[1.08] tracking-tight">
+            A Morning at{' '}
+            <span className="relative inline-block">
+              <span className="relative inline-block">
+                Rock
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 right-0 -bottom-2 h-[3.5px] rounded-full bg-[#BF440F]"
+                />
+              </span>{' '}
+              Tumblerz
+            </span>
+          </h1>
         </FadeUp>
 
-        {/* Top Header */}
-        <div className="grid lg:grid-cols-12 gap-10 items-end mb-14">
-          <div className="lg:col-span-7">
-            <FadeUp delay={0.05}>
-              <h1 className="font-display text-[2.3rem] sm:text-[3.1rem] lg:text-[3.6rem] font-bold text-[#2B1E12] leading-[1.08] tracking-tight">
-                {MORNING_RHYTHM.headline}
-              </h1>
-            </FadeUp>
-            <FadeUp delay={0.1}>
-              <p className="mt-5 text-[15.5px] text-[#5C4E38] leading-[1.8] max-w-2xl">
-                {MORNING_RHYTHM.intro}
-              </p>
-            </FadeUp>
-          </div>
-
-          <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
-            <button
-              type="button"
-              onClick={() => setAutoPlay((p) => !p)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-[#D8C9AD] text-[13px] font-bold text-[#2B1E12] hover:bg-[#F9F6EF] transition-colors shadow-xs cursor-pointer"
-            >
-              {autoPlay ? <Pause size={14} className="text-[#E9A18A]" /> : <Play size={14} className="text-[#6F8B61]" />}
-              <span>{autoPlay ? 'Pause Morning Tour' : 'Play Morning Journey'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenBooking?.('nanakramguda')}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2B1E12] text-[#F9F6EF] text-[13px] font-semibold tactile-btn-dark cursor-pointer"
-            >
-              <Calendar size={14} className="text-[#F2D58A]" />
-              <span>Book a Visit</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Interactive Morning Sun Progress Bar */}
-        <FadeUp delay={0.08}>
-          <div className="clay-card rounded-[28px] border border-[#E6DAC6] bg-[#F9F6EF] p-5 sm:p-7 mb-10">
-            <div className="flex items-center justify-between text-[12px] font-bold text-[#7A6349] mb-3">
-              <span className="flex items-center gap-1.5">
-                <Sun size={14} className="text-[#E2A53B]" />
-                <span>{MORNING_RHYTHM.hours}</span>
-              </span>
-              <span>
-                Moment {activeIndex + 1} of {slots.length}
-              </span>
-            </div>
-
-            {/* Sun track */}
-            <div className="h-3 rounded-full bg-white border border-[#E6DAC6] overflow-hidden mb-5 p-0.5">
-              <motion.div
-                animate={{ width: `${progressPct}%` }}
-                transition={{ type: 'spring', stiffness: 220, damping: 26 }}
-                className="h-full rounded-full bg-gradient-to-r from-[#F2D58A] via-[#E9A18A] to-[#A8B99A]"
-              />
-            </div>
-
-            {/* 7 Interactive Time Pills */}
-            <div className="flex flex-wrap gap-2">
-              {slots.map((slot, idx) => {
-                const active = idx === activeIndex;
-                return (
-                  <motion.button
-                    key={slot.time}
-                    type="button"
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => {
-                      setAutoPlay(false);
-                      setActiveIndex(idx);
-                    }}
-                    className={`relative px-4 py-2.5 rounded-2xl text-left transition-all cursor-pointer border ${
-                      active
-                        ? 'bg-[#2B1E12] text-white border-[#2B1E12] shadow-md'
-                        : 'bg-white text-[#5C4E38] border-[#E6DAC6] hover:border-[#B9A17D]'
-                    }`}
-                  >
-                    <div className={`text-[10.5px] font-bold ${active ? 'text-[#F2D58A]' : 'text-[#9A7B4F]'}`}>
-                      {slot.time}
-                    </div>
-                    <div className="text-[12.5px] font-semibold leading-tight mt-0.5">{slot.title}</div>
-                  </motion.button>
-                );
-              })}
-            </div>
-          </div>
+        <FadeUp delay={0.06}>
+          <p className="mt-7 font-display text-[1.45rem] sm:text-[1.9rem] font-medium text-[#BF440F] leading-snug">
+            {MORNING_RHYTHM.headline}
+          </p>
         </FadeUp>
 
-        {/* Active Moment 3D Spotlight + Full Timeline */}
-        <div className="grid lg:grid-cols-12 gap-10 items-start mb-16">
-          {/* Active 3D Spotlight */}
-          <div className="lg:col-span-6 lg:sticky lg:top-28">
-            <Tilt3D maxTilt={6} className="rounded-[34px]">
-              <div className="clay-card rounded-[34px] border-2 border-[#E6DAC6] bg-white p-8 sm:p-11 min-h-[340px] flex flex-col justify-between">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeSlot.time}
-                    initial={{ opacity: 0, y: 14, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                    transition={{ duration: 0.28 }}
-                  >
-                    <DepthLayer z={26}>
-                      <div className="flex items-center justify-between gap-3 mb-6">
-                        <span
-                          className="px-4 py-1.5 rounded-full clay-pebble text-[12px] font-bold text-[#2B1E12]"
-                          style={{ backgroundColor: activeSlot.color }}
-                        >
-                          {activeSlot.time}
-                        </span>
-                        <span className="text-[11px] font-bold uppercase tracking-widest text-[#9A7B4F]">
-                          {activeSlot.tag}
-                        </span>
-                      </div>
+        <FadeUp delay={0.12}>
+          <p className="mt-5 text-[16px] sm:text-[17.5px] text-[#55534E] leading-[1.7] max-w-2xl mx-auto">
+            {MORNING_RHYTHM.intro}
+          </p>
+        </FadeUp>
+      </div>
 
-                      <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#2B1E12] mb-4">
-                        {activeSlot.title}
-                      </h2>
-                      <p className="text-[16px] text-[#5C4E38] leading-[1.82]">
-                        {activeSlot.desc}
-                      </p>
-                    </DepthLayer>
-                  </motion.div>
-                </AnimatePresence>
-
-                <DepthLayer z={20} className="mt-8 pt-6 border-t border-[#EFE7D8] flex items-center justify-between text-[12px] text-[#8B7355]">
-                  <span>{MORNING_RHYTHM.scheduleNote}</span>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setActiveIndex((prev) => (prev - 1 + slots.length) % slots.length)}
-                      className="px-3 py-1 rounded-full border border-[#D8C9AD] hover:bg-[#F9F6EF] text-[#2B1E12] font-semibold cursor-pointer"
-                    >
-                      Prev
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveIndex((prev) => (prev + 1) % slots.length)}
-                      className="px-3 py-1 rounded-full bg-[#2B1E12] text-white font-semibold cursor-pointer"
-                    >
-                      Next
-                    </button>
-                  </div>
-                </DepthLayer>
+      {/* Soft Sand Timeline Band */}
+      <div className="relative bg-[#F6E7D5] border-t border-[#E4D2BC] py-14 sm:py-20">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* Timeline */}
+            <div ref={timelineRef} className="lg:col-span-7 relative">
+              <div className="hidden lg:block absolute -left-14 top-2 bottom-2">
+                <TimelineScrollCompanion targetRef={timelineRef} />
               </div>
-            </Tilt3D>
-          </div>
+              <ol className="relative space-y-6 sm:space-y-7">
+                {slots.map((slot, idx) => {
+                  const isOpen = selectedIndex === idx;
+                  const isFirst = idx === 0;
+                  const isLast = idx === slots.length - 1;
 
-          {/* Interactive Timeline Stack */}
-          <div className="lg:col-span-6 space-y-3">
-            {slots.map((slot, i) => {
-              const isSelected = i === activeIndex;
-              return (
-                <motion.button
-                  key={slot.time}
-                  type="button"
-                  whileHover={{ x: 4 }}
-                  onClick={() => {
-                    setAutoPlay(false);
-                    setActiveIndex(i);
-                  }}
-                  className={`w-full text-left flex items-start gap-4 p-5 rounded-[24px] border transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#F9F6EF] border-[#2B1E12] shadow-sm'
-                      : 'bg-white border-[#E6DAC6] hover:bg-[#FFFDF9]'
-                  }`}
-                >
-                  <div
-                    className="w-11 h-11 rounded-2xl clay-pebble flex items-center justify-center text-[11px] font-bold text-[#2B1E12] shrink-0"
-                    style={{ backgroundColor: slot.color }}
-                  >
-                    0{i + 1}
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11.5px] font-bold uppercase tracking-wider text-[#9A7B4F]">
-                        {slot.time}
-                      </span>
-                      <span className="text-[11px] text-[#8B7355]">{slot.tag}</span>
-                    </div>
-                    <h3 className="font-display font-bold text-lg text-[#2B1E12] mt-0.5">
-                      {slot.title}
-                    </h3>
-                    <p className="text-[13.5px] text-[#5C4E38] leading-relaxed mt-1">
-                      {slot.desc}
-                    </p>
-                  </div>
-                </motion.button>
-              );
-            })}
+                  return (
+                    <FadeUp key={slot.time} delay={idx * 0.04}>
+                      <li className="relative">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedIndex(isOpen ? null : idx)}
+                          aria-expanded={isOpen}
+                          className="w-full text-left flex items-start group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BF440F]/50 rounded-xl py-1"
+                        >
+                          {/* Time */}
+                          <span className="w-[82px] sm:w-[98px] shrink-0 text-right pr-5 sm:pr-6 pt-1 text-[14.5px] sm:text-[16.5px] font-bold text-[#BF440F] tabular-nums tracking-tight">
+                            {slot.time}
+                          </span>
+
+                          {/* Dot + vertical line */}
+                          <span className="relative flex justify-center w-6 shrink-0 self-stretch">
+                            {!isFirst && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute -top-7 bottom-1/2 left-1/2 -translate-x-1/2 w-[1.5px] bg-[#9F2F2B]/45"
+                              />
+                            )}
+                            {!isLast && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute top-[18px] -bottom-7 left-1/2 -translate-x-1/2 w-[1.5px] bg-[#9F2F2B]/45"
+                              />
+                            )}
+                            <span
+                              className={`relative z-10 mt-2.5 w-2.5 h-2.5 rounded-full bg-[#BF440F] transition-transform duration-200 ${
+                                isOpen ? 'scale-125 ring-4 ring-[#BF440F]/20 bg-[#9F2F2B]' : 'group-hover:scale-125 group-hover:bg-[#9F2F2B]'
+                              }`}
+                            />
+                          </span>
+
+                          {/* Title + optional expandable description */}
+                          <div className="flex-1 pl-4 sm:pl-6">
+                            <span className="block font-display text-[1.28rem] sm:text-[1.58rem] font-medium text-[#342213] leading-snug group-hover:text-[#BF440F] transition-colors">
+                              {slot.title}
+                            </span>
+
+                            <AnimatePresence initial={false}>
+                              {isOpen && (
+                                <motion.p
+                                  initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                                  animate={{ opacity: 1, height: 'auto', marginTop: 6 }}
+                                  exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                                  className="overflow-hidden text-[14.5px] text-[#55534E] leading-[1.65]"
+                                >
+                                  {slot.desc}
+                                </motion.p>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        </button>
+                      </li>
+                    </FadeUp>
+                  );
+                })}
+              </ol>
+            </div>
+
+            {/* Right Mascot Visual */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <OrangeStoneWave size={300} delay={0.2} rollIn={false} />
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* Quote */}
+      {/* Days & Hours Strip */}
+      <div className="bg-[#FFFFFF] border-b border-[#F6E7D5] py-6 sm:py-7 text-center px-5">
         <FadeUp>
-          <div className="border-t border-b border-[#E0D5C5] py-10 text-center">
-            <p className="font-display italic text-xl sm:text-2xl text-[#2B1E12]">
-              “{MORNING_RHYTHM.quote}”
-            </p>
-          </div>
+          <p className="font-display text-[1.25rem] sm:text-[1.5rem] font-medium text-[#342213] tracking-tight">
+            {MORNING_RHYTHM.hours}
+          </p>
         </FadeUp>
+      </div>
+
+      {/* Bottom Prev / Next Navigation */}
+      <div className="bg-[#F6E7D5]/45 py-6 sm:py-7">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14.5px]">
+          <Link
+            to="/curriculum"
+            className="inline-flex items-center gap-2 font-medium text-[#55534E] hover:text-[#342213] transition-colors group"
+          >
+            <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
+            <span>Growing in Every Way</span>
+          </Link>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 font-bold text-[#BF440F] hover:text-[#9F2F2B] transition-colors group"
+          >
+            <span>Back to Home</span>
+            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
       </div>
     </section>
   );

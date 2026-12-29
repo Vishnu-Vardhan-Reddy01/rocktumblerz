@@ -17,6 +17,7 @@ import {
   SectionEyebrow,
   FloatingPebblesStage,
 } from '../components/Playful3D';
+import { BirdArrive } from '../components/CompanionWorld';
 
 // Coordinates & positioning on the illustrated Hyderabad playscape map
 const MAP_META = {
@@ -60,35 +61,38 @@ export default function CentresSection({ onOpenBooking }) {
   };
 
   return (
-    <section id="centres" className="relative bg-[#FFFDF9] pt-28 sm:pt-32 pb-20 lg:pb-28 overflow-hidden">
+    <section id="centres" className="relative bg-[#FFFFFF] pt-28 sm:pt-32 pb-20 lg:pb-28 overflow-hidden">
       <FloatingPebblesStage />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         <FadeUp>
-          <SectionEyebrow label={CENTRES_DATA.label} color="#A8B99A" />
+          <div className="flex items-center justify-between gap-4">
+            <SectionEyebrow label={CENTRES_DATA.label} color="#9F2F2B" />
+            <BirdArrive size={42} delay={0.35} flip className="hidden sm:block mb-4" />
+          </div>
         </FadeUp>
 
         {/* Headline */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <FadeUp delay={0.05}>
-              <h1 className="font-display text-[2.3rem] sm:text-[3.1rem] lg:text-[3.5rem] font-bold text-[#2B1E12] leading-[1.08] tracking-tight">
+              <h1 className="font-display text-[2.3rem] sm:text-[3.1rem] lg:text-[3.5rem] font-bold text-[#342213] leading-[1.08] tracking-tight">
                 {CENTRES_DATA.headline}
               </h1>
             </FadeUp>
             <FadeUp delay={0.1}>
-              <p className="mt-4 font-display italic text-xl text-[#7A6349]">
+              <p className="mt-4 font-display italic text-xl text-[#55534E]">
                 {CENTRES_DATA.subhead}
               </p>
-              <p className="mt-2.5 text-[15px] text-[#5C4E38] leading-[1.8]">
+              <p className="mt-2.5 text-[15px] text-[#55534E] leading-[1.8]">
                 {CENTRES_DATA.note}
               </p>
             </FadeUp>
           </div>
 
           <FadeUp delay={0.12}>
-            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F9F6EF] border border-[#E6DAC6] text-[12.5px] font-semibold text-[#6B5B3E] shrink-0">
-              <Clock size={14} className="text-[#9A7B4F]" />
+            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFFFFF] border border-[#F6E7D5] text-[12.5px] font-semibold text-[#55534E] shrink-0">
+              <Clock size={14} className="text-[#BF440F]" />
               <span>{BRAND.scheduleShort}</span>
             </div>
           </FadeUp>
@@ -96,9 +100,9 @@ export default function CentresSection({ onOpenBooking }) {
 
         {/* ─── INTERACTIVE 3-LOCATIONS MAP EXPLORER ─── */}
         <FadeUp delay={0.08}>
-          <div className="clay-card rounded-[36px] border-2 border-[#E6DAC6] bg-white p-5 sm:p-8 mb-14 shadow-lg">
+          <div className="clay-card rounded-[36px] border-2 border-[#F6E7D5] bg-white p-5 sm:p-8 mb-14 shadow-lg">
             {/* Top Toolbar: Location Pills + Map View Toggle */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#EFE7D8]">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#F6E7D5]">
               <div className="flex flex-wrap items-center gap-2">
                 {CENTRES_DATA.centres.map((c) => {
                   const isSelected = c.id === selectedId;
@@ -109,14 +113,14 @@ export default function CentresSection({ onOpenBooking }) {
                       onClick={() => setSelectedId(c.id)}
                       className={`relative px-4 py-2 rounded-full text-[13px] font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
                         isSelected
-                          ? 'text-[#2B1E12]'
-                          : 'text-[#6B5B3E] hover:text-[#2B1E12] bg-[#F9F6EF] border border-[#E6DAC6]'
+                          ? 'text-[#342213]'
+                          : 'text-[#55534E] hover:text-[#342213] bg-[#FFFFFF] border border-[#F6E7D5]'
                       }`}
                     >
                       {isSelected && (
                         <motion.span
                           layoutId="centre-map-pill"
-                          className="absolute inset-0 rounded-full border-2 border-[#2B1E12] shadow-xs"
+                          className="absolute inset-0 rounded-full border-2 border-[#342213] shadow-xs"
                           style={{ backgroundColor: `${c.color}40` }}
                           transition={{ type: 'spring', stiffness: 360, damping: 28 }}
                         />
@@ -135,14 +139,14 @@ export default function CentresSection({ onOpenBooking }) {
               </div>
 
               {/* Switch between Illustrated All-3-Pins Map & Live Google Maps */}
-              <div className="inline-flex p-1 rounded-full bg-[#F9F6EF] border border-[#E6DAC6] self-start">
+              <div className="inline-flex p-1 rounded-full bg-[#FFFFFF] border border-[#F6E7D5] self-start">
                 <button
                   type="button"
                   onClick={() => setMapMode('illustrated')}
                   className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
                     mapMode === 'illustrated'
-                      ? 'bg-[#2B1E12] text-white shadow-xs'
-                      : 'text-[#6B5B3E] hover:text-[#2B1E12]'
+                      ? 'bg-[#342213] text-white shadow-xs'
+                      : 'text-[#55534E] hover:text-[#342213]'
                   }`}
                 >
                   <Compass size={13} />
@@ -153,8 +157,8 @@ export default function CentresSection({ onOpenBooking }) {
                   onClick={() => setMapMode('google')}
                   className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
                     mapMode === 'google'
-                      ? 'bg-[#2B1E12] text-white shadow-xs'
-                      : 'text-[#6B5B3E] hover:text-[#2B1E12]'
+                      ? 'bg-[#342213] text-white shadow-xs'
+                      : 'text-[#55534E] hover:text-[#342213]'
                   }`}
                 >
                   <MapIcon size={13} />
@@ -175,10 +179,10 @@ export default function CentresSection({ onOpenBooking }) {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.25 }}
-                      className="relative rounded-[28px] border-2 border-[#E6DAC6] overflow-hidden h-[360px] sm:h-[420px] select-none"
+                      className="relative rounded-[28px] border-2 border-[#F6E7D5] overflow-hidden h-[360px] sm:h-[420px] select-none"
                       style={{
                         background:
-                          'radial-gradient(circle at 22% 45%, #DCEBFA 0%, #F7F2E7 42%, #EEF3E6 100%)',
+                          'radial-gradient(circle at 22% 45%, #F6E7D5 0%, #FFFFFF 42%, #F6E7D5 100%)',
                       }}
                     >
                       {/* Scenic SVG Map Terrain (Gandipet Lake, ORR Arc & Connecting Pebble Trail) */}
@@ -191,13 +195,13 @@ export default function CentresSection({ onOpenBooking }) {
                         {/* Gandipet / Osman Sagar water contour on left */}
                         <path
                           d="M-30 160 C 55 150, 120 190, 130 250 C 142 320, 75 370, -20 355 Z"
-                          fill="#C7E0F4"
+                          fill="#F6E7D5"
                           opacity="0.7"
                         />
                         <text
                           x="28"
                           y="265"
-                          fill="#5B85AA"
+                          fill="#9F2F2B"
                           fontSize="12"
                           fontWeight="600"
                           fontFamily="DM Sans, sans-serif"
@@ -207,13 +211,13 @@ export default function CentresSection({ onOpenBooking }) {
                         </text>
 
                         {/* Soft Green Landscape Zones */}
-                        <ellipse cx="640" cy="120" rx="140" ry="85" fill="#DCE8D2" opacity="0.55" />
-                        <ellipse cx="470" cy="370" rx="160" ry="80" fill="#E6DFC8" opacity="0.45" />
+                        <ellipse cx="640" cy="120" rx="140" ry="85" fill="#F6E7D5" opacity="0.55" />
+                        <ellipse cx="470" cy="370" rx="160" ry="80" fill="#F6E7D5" opacity="0.45" />
 
                         {/* Outer Ring Road gentle curved ribbon */}
                         <path
                           d="M 140 -10 Q 175 230 390 475"
-                          stroke="#E2D3B8"
+                          stroke="#F6E7D5"
                           strokeWidth="16"
                           fill="none"
                           strokeLinecap="round"
@@ -229,7 +233,7 @@ export default function CentresSection({ onOpenBooking }) {
                         {/* Exploratory Dotted Trail Connecting the 3 Rock Tumblerz Centres */}
                         <motion.path
                           d="M 224 220 Q 330 140 448 128 Q 520 230 544 340"
-                          stroke="#9A7B4F"
+                          stroke="#BF440F"
                           strokeWidth="3.5"
                           strokeDasharray="8 8"
                           fill="none"
@@ -240,13 +244,13 @@ export default function CentresSection({ onOpenBooking }) {
 
                         {/* Compass Rose */}
                         <g transform="translate(730, 60)" opacity="0.6">
-                          <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#D8C9AD" strokeWidth="1.5" />
-                          <text x="-4" y="4" fontSize="11" fontWeight="700" fill="#2B1E12">N</text>
+                          <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#F6E7D5" strokeWidth="1.5" />
+                          <text x="-4" y="4" fontSize="11" fontWeight="700" fill="#342213">N</text>
                         </g>
                       </svg>
 
                       {/* Map Watermark Title */}
-                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-[#E6DAC6] text-[11px] font-bold uppercase tracking-wider text-[#7A6349] shadow-xs">
+                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-[#F6E7D5] text-[11px] font-bold uppercase tracking-wider text-[#55534E] shadow-xs">
                         Hyderabad Exploratory Centres
                       </div>
 
@@ -284,20 +288,20 @@ export default function CentresSection({ onOpenBooking }) {
                             <div
                               className={`relative w-11 h-11 rounded-2xl clay-pebble flex items-center justify-center border-2 transition-all ${
                                 isSelected
-                                  ? 'border-[#2B1E12] shadow-xl'
+                                  ? 'border-[#342213] shadow-xl'
                                   : 'border-white shadow-md'
                               }`}
                               style={{ backgroundColor: c.color }}
                             >
-                              <MapPin size={19} className="text-[#2B1E12]" />
+                              <MapPin size={19} className="text-[#FFFFFF]" />
                             </div>
 
                             {/* Floating Label */}
                             <div
                               className={`mt-1.5 px-3 py-1 rounded-full text-[11.5px] font-bold shadow-md whitespace-nowrap transition-all border ${
                                 isSelected
-                                  ? 'bg-[#2B1E12] text-white border-[#2B1E12]'
-                                  : 'bg-white/95 text-[#2B1E12] border-[#E6DAC6]'
+                                  ? 'bg-[#342213] text-white border-[#342213]'
+                                  : 'bg-white/95 text-[#342213] border-[#F6E7D5]'
                               }`}
                             >
                               {c.name}
@@ -316,7 +320,7 @@ export default function CentresSection({ onOpenBooking }) {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.25 }}
-                      className="relative rounded-[28px] border-2 border-[#E6DAC6] overflow-hidden h-[360px] sm:h-[420px] bg-[#F9F6EF]"
+                      className="relative rounded-[28px] border-2 border-[#F6E7D5] overflow-hidden h-[360px] sm:h-[420px] bg-[#FFFFFF]"
                     >
                       <iframe
                         title={`Map of ${activeCentre.venue}`}
@@ -335,7 +339,7 @@ export default function CentresSection({ onOpenBooking }) {
               {/* Right: Selected Centre Spotlight Card */}
               <div className="lg:col-span-4 flex flex-col">
                 <Tilt3D maxTilt={5} className="rounded-[28px]">
-                  <div className="rounded-[28px] border border-[#E6DAC6] bg-[#F9F6EF] p-6 sm:p-7 h-full flex flex-col justify-between">
+                  <div className="rounded-[28px] border border-[#F6E7D5] bg-[#FFFFFF] p-6 sm:p-7 h-full flex flex-col justify-between">
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={activeCentre.id}
@@ -347,30 +351,30 @@ export default function CentresSection({ onOpenBooking }) {
                         <DepthLayer z={22}>
                           <div className="flex items-center justify-between mb-4">
                             <span
-                              className="px-3.5 py-1 rounded-full clay-pebble text-[11px] font-bold uppercase tracking-wider text-[#2B1E12]"
+                              className="px-3.5 py-1 rounded-full clay-pebble text-[11px] font-bold uppercase tracking-wider text-[#342213]"
                               style={{ backgroundColor: `${activeCentre.color}55` }}
                             >
                               {activeCentre.status}
                             </span>
-                            <span className="text-[11px] font-semibold text-[#8B7355]">
+                            <span className="text-[11px] font-semibold text-[#55534E]">
                               {activeMeta.areaLabel}
                             </span>
                           </div>
 
-                          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#2B1E12] mb-1">
+                          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#342213] mb-1">
                             {activeCentre.name}
                           </h2>
-                          <p className="text-[14px] font-semibold text-[#9A7B4F] mb-4">
+                          <p className="text-[14px] font-semibold text-[#BF440F] mb-4">
                             {activeCentre.venue}
                           </p>
 
-                          <div className="space-y-3 text-[13.5px] text-[#5C4E38] bg-white rounded-2xl p-4 border border-[#EAE0CF]">
+                          <div className="space-y-3 text-[13.5px] text-[#55534E] bg-white rounded-2xl p-4 border border-[#F6E7D5]">
                             <div className="flex items-start gap-2.5">
-                              <Clock size={15} className="text-[#9A7B4F] shrink-0 mt-0.5" />
+                              <Clock size={15} className="text-[#BF440F] shrink-0 mt-0.5" />
                               <span>{activeMeta.hours}</span>
                             </div>
                             <div className="flex items-start gap-2.5">
-                              <MapPin size={15} className="text-[#E9A18A] shrink-0 mt-0.5" />
+                              <MapPin size={15} className="text-[#BF440F] shrink-0 mt-0.5" />
                               <span>Hyderabad, Telangana</span>
                             </div>
                           </div>
@@ -378,13 +382,13 @@ export default function CentresSection({ onOpenBooking }) {
                       </motion.div>
                     </AnimatePresence>
 
-                    <DepthLayer z={26} className="mt-6 pt-5 border-t border-[#E2D6C3] space-y-2.5">
+                    <DepthLayer z={26} className="mt-6 pt-5 border-t border-[#F6E7D5] space-y-2.5">
                       <button
                         type="button"
                         onClick={() => onOpenBooking?.(activeCentre.id)}
-                        className="w-full py-3 px-5 rounded-full bg-[#2B1E12] text-[#F9F6EF] text-[13.5px] font-semibold tactile-btn-dark flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full py-3 px-5 rounded-full bg-[#342213] text-[#FFFFFF] text-[13.5px] font-semibold tactile-btn-dark flex items-center justify-center gap-2 cursor-pointer"
                       >
-                        <Calendar size={14} className="text-[#F2D58A]" />
+                        <Calendar size={14} className="text-[#BF440F]" />
                         <span>{activeCentre.comingSoon ? 'Enquire Now' : 'Book a Centre Visit'}</span>
                       </button>
 
@@ -392,7 +396,7 @@ export default function CentresSection({ onOpenBooking }) {
                         <button
                           type="button"
                           onClick={() => setMapMode(mapMode === 'illustrated' ? 'google' : 'illustrated')}
-                          className="py-2.5 px-3 rounded-full bg-white border border-[#D8C9AD] text-[#2B1E12] text-[12px] font-semibold hover:bg-[#FFFDF9] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                          className="py-2.5 px-3 rounded-full bg-white border border-[#F6E7D5] text-[#342213] text-[12px] font-semibold hover:bg-[#FFFFFF] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                         >
                           <MapIcon size={12} />
                           <span>{mapMode === 'illustrated' ? 'Street Map' : 'Trail Map'}</span>
@@ -400,7 +404,7 @@ export default function CentresSection({ onOpenBooking }) {
                         <button
                           type="button"
                           onClick={() => openMaps(activeCentre.mapQuery)}
-                          className="py-2.5 px-3 rounded-full bg-white border border-[#D8C9AD] text-[#2B1E12] text-[12px] font-semibold hover:bg-[#FFFDF9] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                          className="py-2.5 px-3 rounded-full bg-white border border-[#F6E7D5] text-[#342213] text-[12px] font-semibold hover:bg-[#FFFFFF] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                         >
                           <ExternalLink size={12} />
                           <span>Google Maps</span>
@@ -425,8 +429,8 @@ export default function CentresSection({ onOpenBooking }) {
                     onClick={() => setSelectedId(c.id)}
                     className={`clay-card rounded-[32px] border-2 overflow-hidden bg-white flex flex-col h-full cursor-pointer transition-all ${
                       isSelected
-                        ? 'border-[#2B1E12] ring-4 ring-[#F2D58A]/30'
-                        : 'border-[#E6DAC6]'
+                        ? 'border-[#342213] ring-4 ring-[#BF440F]/30'
+                        : 'border-[#F6E7D5]'
                     }`}
                   >
                     <div className="h-2.5 w-full" style={{ backgroundColor: c.color }} />
@@ -436,31 +440,31 @@ export default function CentresSection({ onOpenBooking }) {
                         <div className="flex items-center justify-between mb-6">
                           <span
                             className="text-[11px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full clay-pebble"
-                            style={{ backgroundColor: `${c.color}40`, color: '#2B1E12' }}
+                            style={{ backgroundColor: `${c.color}40`, color: '#342213' }}
                           >
                             {c.status}
                           </span>
                           <div
-                            className="w-10 h-10 rounded-2xl flex items-center justify-center border border-[#E6DAC6]"
+                            className="w-10 h-10 rounded-2xl flex items-center justify-center border border-[#F6E7D5]"
                             style={{ backgroundColor: `${c.color}20` }}
                           >
-                            <MapPin size={17} className="text-[#2B1E12]" />
+                            <MapPin size={17} className="text-[#342213]" />
                           </div>
                         </div>
 
-                        <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#2B1E12] mb-1.5">
+                        <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#342213] mb-1.5">
                           {c.name}
                         </h2>
-                        <p className="text-[14px] font-semibold text-[#9A7B4F] mb-5">{c.venue}</p>
+                        <p className="text-[14px] font-semibold text-[#BF440F] mb-5">{c.venue}</p>
 
-                        <div className="rounded-2xl bg-[#F9F6EF] border border-[#EFE5D4] p-4 text-[13px] text-[#5C4E38]">
+                        <div className="rounded-2xl bg-[#FFFFFF] border border-[#F6E7D5] p-4 text-[13px] text-[#55534E]">
                           {c.comingSoon
                             ? 'Enquire Now — visits available once the centre opens.'
                             : 'Open morning visits available Monday to Friday, 9:00 AM–12:00 PM.'}
                         </div>
                       </DepthLayer>
 
-                      <DepthLayer z={28} className="mt-8 pt-6 border-t border-[#EFE7D8] flex flex-wrap gap-2.5">
+                      <DepthLayer z={28} className="mt-8 pt-6 border-t border-[#F6E7D5] flex flex-wrap gap-2.5">
                         {!c.comingSoon ? (
                           <>
                             <button
@@ -469,9 +473,9 @@ export default function CentresSection({ onOpenBooking }) {
                                 e.stopPropagation();
                                 onOpenBooking?.(c.id);
                               }}
-                              className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-full bg-[#2B1E12] text-[#F9F6EF] text-[13px] font-semibold tactile-btn-dark cursor-pointer whitespace-nowrap"
+                              className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-full bg-[#342213] text-[#FFFFFF] text-[13px] font-semibold tactile-btn-dark cursor-pointer whitespace-nowrap"
                             >
-                              <Calendar size={13} className="text-[#F2D58A]" />
+                              <Calendar size={13} className="text-[#BF440F]" />
                               <span>Book a Centre Visit</span>
                             </button>
                             <button
@@ -480,7 +484,7 @@ export default function CentresSection({ onOpenBooking }) {
                                 e.stopPropagation();
                                 openMaps(c.mapQuery);
                               }}
-                              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-[#D8C9AD] bg-white text-[#2B1E12] text-[13px] font-semibold hover:bg-[#F9F6EF] transition-colors cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-[#F6E7D5] bg-white text-[#342213] text-[13px] font-semibold hover:bg-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
                             >
                               <NavIcon size={13} />
                               <span>Get Directions</span>
@@ -493,7 +497,7 @@ export default function CentresSection({ onOpenBooking }) {
                               e.stopPropagation();
                               onOpenBooking?.('kismathpur');
                             }}
-                            className="w-full py-3 rounded-full bg-[#F2D58A] text-[#2B1E12] text-[13px] font-bold tactile-btn-butter cursor-pointer"
+                            className="w-full py-3 rounded-full bg-[#BF440F] text-[#FFFFFF] text-[13px] font-bold tactile-btn-butter cursor-pointer"
                           >
                             Enquire Now
                           </button>
@@ -509,19 +513,19 @@ export default function CentresSection({ onOpenBooking }) {
 
         {/* Help Card */}
         <FadeUp delay={0.1}>
-          <div className="clay-card rounded-[28px] border border-[#E6DAC6] bg-[#F9F6EF] p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div className="clay-card rounded-[28px] border border-[#F6E7D5] bg-[#FFFFFF] p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
             <div>
-              <h3 className="font-display font-bold text-xl text-[#2B1E12] mb-1">
+              <h3 className="font-display font-bold text-xl text-[#342213] mb-1">
                 We invite you to experience Rock Tumblerz in person.
               </h3>
-              <p className="text-[14px] text-[#5C4E38]">
+              <p className="text-[14px] text-[#55534E]">
                 Step into our open playscape, meet our educators and discover our learning environment.
               </p>
             </div>
             <button
               type="button"
               onClick={() => onOpenBooking?.('nanakramguda')}
-              className="shrink-0 px-6 py-3 rounded-full bg-[#2B1E12] text-[#F9F6EF] text-[13px] font-semibold tactile-btn-dark cursor-pointer whitespace-nowrap"
+              className="shrink-0 px-6 py-3 rounded-full bg-[#342213] text-[#FFFFFF] text-[13px] font-semibold tactile-btn-dark cursor-pointer whitespace-nowrap"
             >
               Book a Centre Visit
             </button>

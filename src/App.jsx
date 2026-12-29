@@ -85,7 +85,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F6EF] text-[#6B5B3E] overflow-x-hidden selection:bg-[#F2D58A]/50 selection:text-[#2B1E12]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#55534E] overflow-x-hidden selection:bg-[#F6E7D5] selection:text-[#342213]">
       <Navigation
         onOpenBooking={handleOpenBooking}
         onOpenStories={handleOpenStories}

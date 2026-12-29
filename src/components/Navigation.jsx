@@ -5,14 +5,14 @@ import { Calendar, ChevronDown, Sparkles, Menu, X, ArrowRight } from 'lucide-rea
 import { RockTumblerzLogo } from './Playful3D';
 
 const approachDropdown = [
-  { label: 'Our Philosophy', to: '/philosophy', desc: 'Open playscape & purposeful teaching', dot: '#E9A18A' },
-  { label: 'Why Movement Matters', to: '/movement', desc: 'From “I did it!” to “I can”', dot: '#F2D58A' },
-  { label: 'Growing in Every Way', to: '/curriculum', desc: 'Six foundations & Child Report', dot: '#A8B99A' },
+  { label: 'Our Philosophy', to: '/philosophy', desc: 'Open playscape & purposeful teaching', dot: '#BF440F' },
+  { label: 'Why Movement Matters', to: '/movement', desc: 'From “I did it!” to “I can”', dot: '#9F2F2B' },
+  { label: 'Growing in Every Way', to: '/curriculum', desc: 'Six foundations & Child Report', dot: '#342213' },
 ];
 
 const desktopLinks = [
   { label: 'A Morning Here', to: '/day', special: true },
-  { label: 'People', to: '/people' },
+  { label: 'Our People', to: '/people' },
   { label: 'Centres', to: '/centres' },
   { label: 'Admissions', to: '/admissions' },
   { label: 'FAQ', to: '/faq' },
@@ -32,7 +32,7 @@ const mobileGroups = [
     items: [
       { label: 'Growing in Every Way', to: '/curriculum', note: 'Six foundations & Child Understanding Report' },
       { label: 'A Morning at Rock Tumblerz', to: '/day', note: 'Three little hours · 9 AM – 12 PM', special: true },
-      { label: 'People & Expertise', to: '/people', note: 'Advisors & our educators' },
+      { label: 'People & Expertise', to: '/people', note: 'Advisors, leadership & educators' },
     ],
   },
   {
@@ -106,8 +106,8 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#FFFDF9]/95 backdrop-blur-xl border-b border-[#E6DAC6] shadow-[0_8px_30px_rgba(43,30,18,0.06)]'
-            : 'bg-[#F9F6EF]/85 backdrop-blur-md'
+            ? 'bg-[#FFFFFF]/95 backdrop-blur-xl border-b border-[#F6E7D5] shadow-[0_8px_30px_rgba(52,34,19,0.06)]'
+            : 'bg-[#FFFFFF]/90 backdrop-blur-md'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
@@ -119,7 +119,7 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
               onClick={() => { setMobileOpen(false); setDropdownOpen(false); }}
               className="shrink-0"
             >
-              <RockTumblerzLogo size={38} />
+              <RockTumblerzLogo size={48} />
             </Link>
 
             {/* Desktop Nav */}
@@ -144,8 +144,8 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
                   aria-haspopup="true"
                   className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-medium transition-colors duration-150 cursor-pointer ${
                     isApproachActive || dropdownOpen
-                      ? 'text-[#2B1E12] bg-white border border-[#E6DAC6] shadow-xs'
-                      : 'text-[#6B5B3E] hover:text-[#2B1E12] hover:bg-white/70'
+                      ? 'text-[#342213] bg-[#F6E7D5] border border-[#E4D2BC] shadow-xs'
+                      : 'text-[#342213]/80 hover:text-[#BF440F] hover:bg-[#F6E7D5]/60'
                   }`}
                 >
                   <span>Our Approach</span>
@@ -164,7 +164,7 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
                       transition={transition}
                       className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-80"
                     >
-                      <div className="bg-white rounded-3xl border border-[#E6DAC6] shadow-[0_20px_50px_rgba(43,30,18,0.12)] overflow-hidden p-2">
+                      <div className="bg-[#FFFFFF] rounded-3xl border border-[#F6E7D5] shadow-[0_20px_50px_rgba(52,34,19,0.12)] overflow-hidden p-2">
                         {approachDropdown.map((item) => {
                           const active = isActive(item.to);
                           return (
@@ -173,7 +173,7 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
                               type="button"
                               onClick={() => handleNavClick(item.to)}
                               className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left transition-all group cursor-pointer ${
-                                active ? 'bg-[#F9F6EF]' : 'hover:bg-[#F9F6EF]'
+                                active ? 'bg-[#F6E7D5]' : 'hover:bg-[#F6E7D5]/60'
                               }`}
                             >
                               <span
@@ -181,12 +181,12 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
                                 style={{ backgroundColor: item.dot }}
                               />
                               <div className="flex-1">
-                                <div className="text-[13.5px] font-semibold text-[#2B1E12]">{item.label}</div>
-                                <div className="text-[11.5px] text-[#9A7B4F] mt-0.5">{item.desc}</div>
+                                <div className="text-[13.5px] font-semibold text-[#342213]">{item.label}</div>
+                                <div className="text-[11.5px] text-[#55534E] mt-0.5">{item.desc}</div>
                               </div>
                               <ArrowRight
                                 size={13}
-                                className="text-[#C4B49E] group-hover:text-[#2B1E12] group-hover:translate-x-0.5 shrink-0 transition-all"
+                                className="text-[#55534E]/60 group-hover:text-[#BF440F] group-hover:translate-x-0.5 shrink-0 transition-all"
                               />
                             </button>
                           );
@@ -213,9 +213,9 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
               <button
                 type="button"
                 onClick={bookVisit}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2B1E12] text-[#F9F6EF] text-[13px] font-semibold tactile-btn-dark cursor-pointer"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#BF440F] text-[#FFFFFF] text-[13px] font-semibold tactile-btn-dark cursor-pointer"
               >
-                <Calendar size={14} className="text-[#F2D58A]" />
+                <Calendar size={14} className="text-[#F6E7D5]" />
                 <span>Book a Visit</span>
               </button>
             </div>
@@ -225,16 +225,16 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
               <button
                 type="button"
                 onClick={bookVisit}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#2B1E12] text-[#F9F6EF] text-[12px] font-semibold cursor-pointer shadow-sm"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#BF440F] hover:bg-[#9F2F2B] text-[#FFFFFF] text-[12px] font-semibold cursor-pointer shadow-sm transition-colors"
               >
-                <Calendar size={12} className="text-[#F2D58A]" />
+                <Calendar size={12} className="text-[#F6E7D5]" />
                 <span>Visit</span>
               </button>
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setMobileOpen(true)}
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-white border border-[#D8C9AD] text-[#2B1E12] cursor-pointer shadow-xs"
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#E4D2BC] text-[#342213] cursor-pointer shadow-xs"
                 aria-label="Open navigation menu"
               >
                 <Menu size={18} />
@@ -253,7 +253,7 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-[60] bg-[#2B1E12]/50 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-[60] bg-[#342213]/50 backdrop-blur-sm lg:hidden"
               onClick={() => setMobileOpen(false)}
             />
 
@@ -262,36 +262,36 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 310, damping: 32 }}
-              className="fixed top-0 right-0 bottom-0 z-[70] w-[86vw] max-w-sm bg-[#FFFDF9] overflow-y-auto lg:hidden flex flex-col shadow-2xl"
+              className="fixed top-0 right-0 bottom-0 z-[70] w-[86vw] max-w-sm bg-[#FFFFFF] overflow-y-auto lg:hidden flex flex-col shadow-2xl"
             >
-              <div className="flex items-center justify-between px-6 pt-5 pb-5 border-b border-[#E8E0D0]">
-                <RockTumblerzLogo size={32} />
+              <div className="flex items-center justify-between px-6 pt-5 pb-5 border-b border-[#F6E7D5]">
+                <RockTumblerzLogo size={40} />
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
-                  className="w-9 h-9 rounded-full bg-white border border-[#E0D5C5] flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#E4D2BC] flex items-center justify-center cursor-pointer"
                   aria-label="Close menu"
                 >
-                  <X size={16} className="text-[#6B5B3E]" />
+                  <X size={16} className="text-[#55534E]" />
                 </button>
               </div>
 
-              <div className="px-6 py-4 flex gap-3 border-b border-[#E8E0D0]">
+              <div className="px-6 py-4 flex gap-3 border-b border-[#F6E7D5]">
                 <button
                   type="button"
                   onClick={bookVisit}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#2B1E12] text-[#F9F6EF] text-[13px] font-semibold cursor-pointer"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#BF440F] text-[#FFFFFF] text-[13px] font-semibold cursor-pointer"
                 >
-                  <Calendar size={13} className="text-[#F2D58A]" />
+                  <Calendar size={13} className="text-[#F6E7D5]" />
                   <span>Book a Visit</span>
                 </button>
                 {onOpenStories && (
                   <button
                     type="button"
                     onClick={() => { setMobileOpen(false); onOpenStories?.(); }}
-                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-white border border-[#D8C9AD] text-[#2B1E12] text-[13px] font-semibold cursor-pointer"
+                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#FFFFFF] border border-[#E4D2BC] text-[#342213] text-[13px] font-semibold cursor-pointer"
                   >
-                    <Sparkles size={13} className="text-[#E9A18A]" />
+                    <Sparkles size={13} className="text-[#BF440F]" />
                     <span>60-Sec Tour</span>
                   </button>
                 )}
@@ -306,7 +306,7 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
                     transition={{ delay: si * 0.05 + 0.06 }}
                     className="mb-6"
                   >
-                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9A7B4F] mb-2.5">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#BF440F] mb-2.5">
                       {section.group}
                     </p>
                     <div className="space-y-1.5">
@@ -319,20 +319,20 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
                             onClick={() => handleNavClick(item.to)}
                             className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-left transition-colors cursor-pointer ${
                               active
-                                ? 'bg-[#F5EDE0] border border-[#DFD1BA]'
-                                : 'bg-white/70 hover:bg-[#F9F6EF] border border-transparent'
+                                ? 'bg-[#F6E7D5] border border-[#E4D2BC]'
+                                : 'bg-[#FFFFFF] hover:bg-[#F6E7D5]/55 border border-transparent'
                             }`}
                           >
                             <div>
-                              <div className="text-[14px] font-semibold text-[#2B1E12] flex items-center gap-1.5">
+                              <div className="text-[14px] font-semibold text-[#342213] flex items-center gap-1.5">
                                 {item.label}
                                 {item.special && (
-                                  <span className="inline-block w-2 h-2 rounded-full bg-[#E9A18A]" />
+                                  <span className="inline-block w-2 h-2 rounded-full bg-[#BF440F]" />
                                 )}
                               </div>
-                              <div className="text-[11.5px] text-[#9A7B4F] mt-0.5">{item.note}</div>
+                              <div className="text-[11.5px] text-[#55534E] mt-0.5">{item.note}</div>
                             </div>
-                            <ArrowRight size={14} className="text-[#B9A17D] shrink-0" />
+                            <ArrowRight size={14} className="text-[#BF440F] shrink-0" />
                           </button>
                         );
                       })}
@@ -341,15 +341,15 @@ export default function Navigation({ onOpenBooking, onOpenStories }) {
                 ))}
               </div>
 
-              <div className="px-6 pb-8 pt-4 border-t border-[#E8E0D0] bg-[#F9F6EF]">
+              <div className="px-6 pb-8 pt-4 border-t border-[#F6E7D5] bg-[#F6E7D5]/55">
                 <button
                   type="button"
                   onClick={bookVisit}
-                  className="w-full py-3.5 rounded-full bg-[#2B1E12] text-[#F9F6EF] font-bold text-[14px] cursor-pointer tactile-btn-dark"
+                  className="w-full py-3.5 rounded-full bg-[#BF440F] text-[#FFFFFF] font-bold text-[14px] cursor-pointer tactile-btn-dark"
                 >
                   Book a Centre Visit
                 </button>
-                <p className="text-center text-[11px] text-[#8B7355] mt-3">
+                <p className="text-center text-[11px] text-[#55534E] mt-3">
                   Ages 1–4 · Monday–Friday · 9 AM–12 PM
                 </p>
               </div>
@@ -367,19 +367,19 @@ function DesktopNavLink({ label, active, special, onClick }) {
       type="button"
       onClick={onClick}
       className={`relative px-3.5 py-2 rounded-full text-[13px] font-medium transition-colors duration-150 cursor-pointer ${
-        active ? 'text-[#2B1E12]' : 'text-[#6B5B3E] hover:text-[#2B1E12] hover:bg-white/70'
+        active ? 'text-[#BF440F] font-semibold' : 'text-[#342213]/85 hover:text-[#BF440F] hover:bg-[#F6E7D5]/60'
       }`}
     >
       {active && (
         <motion.span
           layoutId="desktop-nav-pill"
-          className="absolute inset-0 rounded-full bg-white border border-[#E6DAC6] shadow-xs"
+          className="absolute inset-0 rounded-full bg-[#F6E7D5] border border-[#E4D2BC] shadow-xs"
           transition={{ type: 'spring', stiffness: 360, damping: 30 }}
         />
       )}
       <span className="relative z-10 flex items-center gap-1.5">
         {label}
-        {special && <span className="w-1.5 h-1.5 rounded-full bg-[#E9A18A]" />}
+        {special && <span className="w-1.5 h-1.5 rounded-full bg-[#BF440F]" />}
       </span>
     </button>
   );

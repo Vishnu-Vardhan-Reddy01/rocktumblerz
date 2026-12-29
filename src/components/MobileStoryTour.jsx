@@ -10,8 +10,8 @@ const storySlides = [
     subtitle: 'Children are born to move, explore and discover.',
     description: 'A movement-led preschool where the freedom of play and the purpose of teaching come together through open playscapes.',
     badge: 'Ages 1–4 · Mon–Fri · 9 AM–12 PM',
-    bgGradient: 'from-[#3D2F1F] via-[#4A3B2C] to-[#2B1F13]',
-    accentColor: '#F2D58A',
+    bgGradient: 'from-[#342213] via-[#342213] to-[#342213]',
+    accentColor: '#BF440F',
     image: '/assets/child-hero-img.png',
     stat: 'Movement is the Curriculum',
   },
@@ -22,8 +22,8 @@ const storySlides = [
     subtitle: 'Preparing children without rushing childhood.',
     description: 'A climb builds coordination. An obstacle becomes a problem to solve. A conversation becomes an opportunity to connect.',
     badge: 'Freedom + Purpose',
-    bgGradient: 'from-[#2D3A2B] via-[#384A36] to-[#1F2B1E]',
-    accentColor: '#A8B99A',
+    bgGradient: 'from-[#342213] via-[#342213] to-[#342213]',
+    accentColor: '#9F2F2B',
     image: '/assets/hero-section-img.png',
     stat: 'Readiness Before Academics',
   },
@@ -34,8 +34,8 @@ const storySlides = [
     subtitle: 'Confidence begins long before words.',
     description: 'When children move, they build balance, navigate small setbacks, and develop a lasting belief in their own capabilities.',
     badge: 'Body Agency & Resilience',
-    bgGradient: 'from-[#4A2E28] via-[#5C3932] to-[#36211C]',
-    accentColor: '#E9A18A',
+    bgGradient: 'from-[#9F2F2B] via-[#9F2F2B] to-[#342213]',
+    accentColor: '#BF440F',
     image: '/assets/child-hero-img.png',
     stat: 'Active Experience > Passive Listening',
   },
@@ -46,8 +46,8 @@ const storySlides = [
     subtitle: '9:00 AM – 12:00 PM Daily Rhythm',
     description: 'From tactile hands-at-work and yoga movement to rhyme circles, healthy snacks, purposeful learning, and joyful music closing.',
     badge: 'Predictable & Gentle',
-    bgGradient: 'from-[#4D3F28] via-[#5C4D32] to-[#382D1B]',
-    accentColor: '#F2D58A',
+    bgGradient: 'from-[#55534E] via-[#55534E] to-[#342213]',
+    accentColor: '#BF440F',
     stat: '7 Joyful Morning Routines',
   },
   {
@@ -57,8 +57,8 @@ const storySlides = [
     subtitle: 'Child Understanding Report',
     description: 'We observe emerging strengths, language, and emotional regulation over time — shared transparently with parents.',
     badge: 'NCERT (NCF-FS) Aligned',
-    bgGradient: 'from-[#2B3540] via-[#374452] to-[#1F2730]',
-    accentColor: '#A8B99A',
+    bgGradient: 'from-[#342213] via-[#342213] to-[#342213]',
+    accentColor: '#9F2F2B',
     stat: 'Observing Growth, Not Testing',
   },
   {
@@ -68,8 +68,8 @@ const storySlides = [
     subtitle: 'Nanakramguda · Kokapet · Kismathpur',
     description: 'Parents and caregivers are warmly welcome to accompany their children. Experience our open playscape firsthand!',
     badge: 'Visits Open Mon–Fri',
-    bgGradient: 'from-[#3D2F1F] via-[#54402A] to-[#2B1F13]',
-    accentColor: '#E9A18A',
+    bgGradient: 'from-[#342213] via-[#55534E] to-[#342213]',
+    accentColor: '#BF440F',
     action: true,
     stat: 'Hyderabad, Telangana',
   },
@@ -141,7 +141,7 @@ export default function MobileStoryTour({ isOpen, onClose, onOpenBooking }) {
                       idx < currentSlide
                         ? 'w-full bg-white'
                         : idx === currentSlide
-                        ? 'w-full bg-[#F2D58A]'
+                        ? 'w-full bg-[#BF440F]'
                         : 'w-0'
                     }`}
                   />
@@ -152,7 +152,7 @@ export default function MobileStoryTour({ isOpen, onClose, onOpenBooking }) {
             {/* Header: Brand + Close button */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#E9A18A] animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-[#BF440F] animate-ping" />
                 <span className="text-xs font-bold uppercase tracking-wider text-white/90">
                   {slide.tag}
                 </span>
@@ -222,7 +222,7 @@ export default function MobileStoryTour({ isOpen, onClose, onOpenBooking }) {
                     onClose();
                     onOpenBooking && onOpenBooking('nanakramguda');
                   }}
-                  className="w-full py-3.5 rounded-full bg-[#F2D58A] text-[#3D2F1F] font-bold text-sm shadow-lg hover:bg-[#E8C060] flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-full bg-[#BF440F] text-[#FFFFFF] font-bold text-sm shadow-lg hover:bg-[#9F2F2B] flex items-center justify-center gap-2 transition-colors"
                 >
                   <Calendar size={16} />
                   <span>Book a Centre Visit Now</span>
