@@ -1,11 +1,9 @@
 import PhilosophySection from '../sections/PhilosophySection';
-import FinalCTASection from '../sections/FinalCTASection';
 
-export default function PhilosophyPage({ onOpenBooking }) {
+export default function PhilosophyPage() {
   return (
     <main>
       <PhilosophySection />
-      <FinalCTASection onOpenBooking={onOpenBooking} />
     </main>
   );
 }

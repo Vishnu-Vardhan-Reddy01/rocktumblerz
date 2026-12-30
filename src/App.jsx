@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import './App.css';
@@ -9,14 +9,18 @@ import MobileStoryTour from './components/MobileStoryTour';
 import MobileBottomBar from './components/MobileBottomBar';
 
 import HomePage from './pages/HomePage';
-import PhilosophyPage from './pages/PhilosophyPage';
-import MovementPage from './pages/MovementPage';
-import CurriculumPage from './pages/CurriculumPage';
-import DayPage from './pages/DayPage';
-import PeoplePage from './pages/PeoplePage';
-import CentresPage from './pages/CentresPage';
-import AdmissionsPage from './pages/AdmissionsPage';
-import FAQPage from './pages/FAQPage';
+const PhilosophyPage = lazy(() => import('./pages/PhilosophyPage'));
+const MovementPage = lazy(() => import('./pages/MovementPage'));
+const CurriculumPage = lazy(() => import('./pages/CurriculumPage'));
+const DayPage = lazy(() => import('./pages/DayPage'));
+const PeoplePage = lazy(() => import('./pages/PeoplePage'));
+const CentresPage = lazy(() => import('./pages/CentresPage'));
+const AdmissionsPage = lazy(() => import('./pages/AdmissionsPage'));
+const FAQPage = lazy(() => import('./pages/FAQPage'));
+
+function PageFallback() {
+  return <div className="min-h-[60vh] bg-[#FFFFFF]" aria-hidden="true" />;
+}
 
 function AnimatedRoutes({ onOpenBooking, onOpenStories }) {
   const location = useLocation();
@@ -43,18 +47,20 @@ function AnimatedRoutes({ onOpenBooking, onOpenStories }) {
         exit={{ opacity: 0, y: -10, scale: 0.995 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       >
-        <Routes location={location}>
-          <Route path="/" element={<HomePage onOpenBooking={onOpenBooking} onOpenStories={onOpenStories} />} />
-          <Route path="/philosophy" element={<PhilosophyPage onOpenBooking={onOpenBooking} />} />
-          <Route path="/movement" element={<MovementPage onOpenBooking={onOpenBooking} />} />
-          <Route path="/curriculum" element={<CurriculumPage onOpenBooking={onOpenBooking} />} />
-          <Route path="/day" element={<DayPage onOpenBooking={onOpenBooking} />} />
-          <Route path="/people" element={<PeoplePage onOpenBooking={onOpenBooking} />} />
-          <Route path="/centres" element={<CentresPage onOpenBooking={onOpenBooking} />} />
-          <Route path="/admissions" element={<AdmissionsPage onOpenBooking={onOpenBooking} />} />
-          <Route path="/faq" element={<FAQPage onOpenBooking={onOpenBooking} />} />
-          <Route path="*" element={<HomePage onOpenBooking={onOpenBooking} onOpenStories={onOpenStories} />} />
-        </Routes>
+        <Suspense fallback={<PageFallback />}>
+          <Routes location={location}>
+            <Route path="/" element={<HomePage onOpenBooking={onOpenBooking} onOpenStories={onOpenStories} />} />
+            <Route path="/philosophy" element={<PhilosophyPage />} />
+            <Route path="/movement" element={<MovementPage />} />
+            <Route path="/curriculum" element={<CurriculumPage />} />
+            <Route path="/day" element={<DayPage />} />
+            <Route path="/people" element={<PeoplePage />} />
+            <Route path="/centres" element={<CentresPage onOpenBooking={onOpenBooking} />} />
+            <Route path="/admissions" element={<AdmissionsPage onOpenBooking={onOpenBooking} />} />
+            <Route path="/faq" element={<FAQPage />} />
+            <Route path="*" element={<HomePage onOpenBooking={onOpenBooking} onOpenStories={onOpenStories} />} />
+          </Routes>
+        </Suspense>
       </motion.div>
     </AnimatePresence>
   );

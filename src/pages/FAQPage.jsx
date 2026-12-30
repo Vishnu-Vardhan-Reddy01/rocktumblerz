@@ -1,11 +1,9 @@
 import FAQSection from '../sections/FAQSection';
-import FinalCTASection from '../sections/FinalCTASection';
 
-export default function FAQPage({ onOpenBooking }) {
+export default function FAQPage() {
   return (
     <main>
       <FAQSection />
-      <FinalCTASection onOpenBooking={onOpenBooking} />
     </main>
   );
 }

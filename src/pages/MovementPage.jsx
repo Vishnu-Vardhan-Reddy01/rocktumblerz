@@ -1,11 +1,9 @@
 import MovementMattersSection from '../sections/MovementMattersSection';
-import FinalCTASection from '../sections/FinalCTASection';
 
-export default function MovementPage({ onOpenBooking }) {
+export default function MovementPage() {
   return (
     <main>
       <MovementMattersSection />
-      <FinalCTASection onOpenBooking={onOpenBooking} />
     </main>
   );
 }

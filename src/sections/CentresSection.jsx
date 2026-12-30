@@ -10,13 +10,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { CENTRES_DATA, BRAND } from '../data/content';
-import {
-  FadeUp,
-  Tilt3D,
-  DepthLayer,
-  SectionEyebrow,
-  FloatingPebblesStage,
-} from '../components/Playful3D';
+import { FadeUp } from '../components/Playful3D';
 import { BirdArrive } from '../components/CompanionWorld';
 
 // Coordinates & positioning on the illustrated Hyderabad playscape map
@@ -61,46 +55,40 @@ export default function CentresSection({ onOpenBooking }) {
   };
 
   return (
-    <section id="centres" className="relative bg-[#FFFFFF] pt-28 sm:pt-32 pb-20 lg:pb-28 overflow-hidden">
-      <FloatingPebblesStage />
-
+    <section id="centres" className="relative bg-[#FFFFFF] pt-28 sm:pt-32 pb-20 lg:pb-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        {/* Centered Editorial Header */}
         <FadeUp>
-          <div className="flex items-center justify-between gap-4">
-            <SectionEyebrow label={CENTRES_DATA.label} color="#9F2F2B" />
-            <BirdArrive size={42} delay={0.35} flip className="hidden sm:block mb-4" />
+          <div className="relative text-center max-w-2xl mx-auto mb-12">
+            <BirdArrive
+              size={40}
+              delay={0.35}
+              flip
+              className="hidden sm:block absolute -top-2 -right-8"
+            />
+            <h1 className="font-display text-[2.45rem] sm:text-[3.35rem] lg:text-[3.75rem] font-bold text-[#342213] leading-[1.08] tracking-tight">
+              {CENTRES_DATA.label}
+            </h1>
+            <span
+              aria-hidden="true"
+              className="block mx-auto mt-3.5 w-14 h-[3px] rounded-full bg-[#BF440F]"
+            />
+            <p className="mt-5 font-display text-[1.35rem] sm:text-[1.7rem] font-semibold text-[#BF440F] leading-snug">
+              {CENTRES_DATA.headline}
+            </p>
+            <p className="mt-3 text-[15px] text-[#55534E] leading-[1.8]">
+              {CENTRES_DATA.note}
+            </p>
+            <p className="mt-4 inline-flex items-center gap-2 text-[12.5px] font-semibold text-[#342213] bg-[#F6E7D5] px-4 py-1.5 rounded-full">
+              <Clock size={13} className="text-[#BF440F]" />
+              <span>{BRAND.scheduleShort}</span>
+            </p>
           </div>
         </FadeUp>
 
-        {/* Headline */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
-            <FadeUp delay={0.05}>
-              <h1 className="font-display text-[2.3rem] sm:text-[3.1rem] lg:text-[3.5rem] font-bold text-[#342213] leading-[1.08] tracking-tight">
-                {CENTRES_DATA.headline}
-              </h1>
-            </FadeUp>
-            <FadeUp delay={0.1}>
-              <p className="mt-4 font-display italic text-xl text-[#55534E]">
-                {CENTRES_DATA.subhead}
-              </p>
-              <p className="mt-2.5 text-[15px] text-[#55534E] leading-[1.8]">
-                {CENTRES_DATA.note}
-              </p>
-            </FadeUp>
-          </div>
-
-          <FadeUp delay={0.12}>
-            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFFFFF] border border-[#F6E7D5] text-[12.5px] font-semibold text-[#55534E] shrink-0">
-              <Clock size={14} className="text-[#BF440F]" />
-              <span>{BRAND.scheduleShort}</span>
-            </div>
-          </FadeUp>
-        </div>
-
         {/* ─── INTERACTIVE 3-LOCATIONS MAP EXPLORER ─── */}
         <FadeUp delay={0.08}>
-          <div className="clay-card rounded-[36px] border-2 border-[#F6E7D5] bg-white p-5 sm:p-8 mb-14 shadow-lg">
+          <div className="rounded-[28px] border border-[#E4D2BC] bg-[#FFFFFF] p-5 sm:p-8 mb-14 shadow-xs">
             {/* Top Toolbar: Location Pills + Map View Toggle */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#F6E7D5]">
               <div className="flex flex-wrap items-center gap-2">
@@ -338,174 +326,169 @@ export default function CentresSection({ onOpenBooking }) {
 
               {/* Right: Selected Centre Spotlight Card */}
               <div className="lg:col-span-4 flex flex-col">
-                <Tilt3D maxTilt={5} className="rounded-[28px]">
-                  <div className="rounded-[28px] border border-[#F6E7D5] bg-[#FFFFFF] p-6 sm:p-7 h-full flex flex-col justify-between">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={activeCentre.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.22 }}
-                      >
-                        <DepthLayer z={22}>
-                          <div className="flex items-center justify-between mb-4">
-                            <span
-                              className="px-3.5 py-1 rounded-full clay-pebble text-[11px] font-bold uppercase tracking-wider text-[#342213]"
-                              style={{ backgroundColor: `${activeCentre.color}55` }}
-                            >
-                              {activeCentre.status}
-                            </span>
-                            <span className="text-[11px] font-semibold text-[#55534E]">
-                              {activeMeta.areaLabel}
-                            </span>
-                          </div>
+                <div className="rounded-[24px] border border-[#E4D2BC] bg-[#F6E7D5]/45 p-6 sm:p-7 h-full flex flex-col justify-between">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeCentre.id}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.22 }}
+                    >
+                      <div className="flex items-center justify-between mb-4">
+                        <span
+                          className={`px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-wider ${
+                            activeCentre.comingSoon
+                              ? 'bg-[#FFFFFF] text-[#9F2F2B] border border-[#E4D2BC]'
+                              : 'bg-[#BF440F] text-[#FFFFFF]'
+                          }`}
+                        >
+                          {activeCentre.status}
+                        </span>
+                        <span className="text-[11px] font-semibold text-[#55534E]">
+                          {activeMeta.areaLabel}
+                        </span>
+                      </div>
 
-                          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#342213] mb-1">
-                            {activeCentre.name}
-                          </h2>
-                          <p className="text-[14px] font-semibold text-[#BF440F] mb-4">
-                            {activeCentre.venue}
-                          </p>
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#342213] mb-1">
+                        {activeCentre.name}
+                      </h2>
+                      <p className="text-[14px] font-semibold text-[#BF440F] mb-4">
+                        {activeCentre.venue}
+                      </p>
 
-                          <div className="space-y-3 text-[13.5px] text-[#55534E] bg-white rounded-2xl p-4 border border-[#F6E7D5]">
-                            <div className="flex items-start gap-2.5">
-                              <Clock size={15} className="text-[#BF440F] shrink-0 mt-0.5" />
-                              <span>{activeMeta.hours}</span>
-                            </div>
-                            <div className="flex items-start gap-2.5">
-                              <MapPin size={15} className="text-[#BF440F] shrink-0 mt-0.5" />
-                              <span>Hyderabad, Telangana</span>
-                            </div>
-                          </div>
-                        </DepthLayer>
-                      </motion.div>
-                    </AnimatePresence>
+                      <div className="space-y-3 text-[13.5px] text-[#55534E] bg-[#FFFFFF] rounded-2xl p-4 border border-[#E4D2BC]">
+                        <div className="flex items-start gap-2.5">
+                          <Clock size={15} className="text-[#BF440F] shrink-0 mt-0.5" />
+                          <span>{activeMeta.hours}</span>
+                        </div>
+                        <div className="flex items-start gap-2.5">
+                          <MapPin size={15} className="text-[#BF440F] shrink-0 mt-0.5" />
+                          <span>Hyderabad, Telangana</span>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
 
-                    <DepthLayer z={26} className="mt-6 pt-5 border-t border-[#F6E7D5] space-y-2.5">
+                  <div className="mt-6 pt-5 border-t border-[#E4D2BC] space-y-2.5">
+                    <button
+                      type="button"
+                      onClick={() => onOpenBooking?.(activeCentre.id)}
+                      className="w-full py-3 px-5 rounded-full bg-[#BF440F] hover:bg-[#9F2F2B] text-[#FFFFFF] text-[13.5px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <Calendar size={14} />
+                      <span>{activeCentre.comingSoon ? 'Enquire Now' : 'Book a Centre Visit'}</span>
+                    </button>
+
+                    <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
-                        onClick={() => onOpenBooking?.(activeCentre.id)}
-                        className="w-full py-3 px-5 rounded-full bg-[#342213] text-[#FFFFFF] text-[13.5px] font-semibold tactile-btn-dark flex items-center justify-center gap-2 cursor-pointer"
+                        onClick={() => setMapMode(mapMode === 'illustrated' ? 'google' : 'illustrated')}
+                        className="py-2.5 px-3 rounded-full bg-[#FFFFFF] border border-[#E4D2BC] text-[#342213] text-[12px] font-semibold hover:bg-[#F6E7D5]/60 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                       >
-                        <Calendar size={14} className="text-[#BF440F]" />
-                        <span>{activeCentre.comingSoon ? 'Enquire Now' : 'Book a Centre Visit'}</span>
+                        <MapIcon size={12} />
+                        <span>{mapMode === 'illustrated' ? 'Street Map' : 'Trail Map'}</span>
                       </button>
-
-                      <div className="grid grid-cols-2 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setMapMode(mapMode === 'illustrated' ? 'google' : 'illustrated')}
-                          className="py-2.5 px-3 rounded-full bg-white border border-[#F6E7D5] text-[#342213] text-[12px] font-semibold hover:bg-[#FFFFFF] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-                        >
-                          <MapIcon size={12} />
-                          <span>{mapMode === 'illustrated' ? 'Street Map' : 'Trail Map'}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openMaps(activeCentre.mapQuery)}
-                          className="py-2.5 px-3 rounded-full bg-white border border-[#F6E7D5] text-[#342213] text-[12px] font-semibold hover:bg-[#FFFFFF] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-                        >
-                          <ExternalLink size={12} />
-                          <span>Google Maps</span>
-                        </button>
-                      </div>
-                    </DepthLayer>
+                      <button
+                        type="button"
+                        onClick={() => openMaps(activeCentre.mapQuery)}
+                        className="py-2.5 px-3 rounded-full bg-[#FFFFFF] border border-[#E4D2BC] text-[#342213] text-[12px] font-semibold hover:bg-[#F6E7D5]/60 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                      >
+                        <ExternalLink size={12} />
+                        <span>Google Maps</span>
+                      </button>
+                    </div>
                   </div>
-                </Tilt3D>
+                </div>
               </div>
             </div>
           </div>
         </FadeUp>
 
-        {/* Interactive 3D Centre Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
+        {/* Calm Editorial Centre Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 mb-14">
           {CENTRES_DATA.centres.map((c, i) => {
             const isSelected = c.id === selectedId;
             return (
               <FadeUp key={c.id} delay={i * 0.08}>
-                <Tilt3D maxTilt={7} className="rounded-[32px]">
-                  <div
-                    onClick={() => setSelectedId(c.id)}
-                    className={`clay-card rounded-[32px] border-2 overflow-hidden bg-white flex flex-col h-full cursor-pointer transition-all ${
-                      isSelected
-                        ? 'border-[#342213] ring-4 ring-[#BF440F]/30'
-                        : 'border-[#F6E7D5]'
-                    }`}
-                  >
-                    <div className="h-2.5 w-full" style={{ backgroundColor: c.color }} />
+                <div
+                  onClick={() => setSelectedId(c.id)}
+                  className={`rounded-[26px] border-2 overflow-hidden bg-[#FFFFFF] flex flex-col h-full cursor-pointer transition-colors ${
+                    isSelected
+                      ? 'border-[#BF440F] shadow-sm'
+                      : 'border-[#E4D2BC] hover:border-[#BF440F]/50'
+                  }`}
+                >
+                  <div className="h-1.5 w-full" style={{ backgroundColor: c.color }} />
 
-                    <div className="p-7 sm:p-8 flex flex-col flex-1 justify-between">
-                      <DepthLayer z={24}>
-                        <div className="flex items-center justify-between mb-6">
-                          <span
-                            className="text-[11px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full clay-pebble"
-                            style={{ backgroundColor: `${c.color}40`, color: '#342213' }}
-                          >
-                            {c.status}
-                          </span>
-                          <div
-                            className="w-10 h-10 rounded-2xl flex items-center justify-center border border-[#F6E7D5]"
-                            style={{ backgroundColor: `${c.color}20` }}
-                          >
-                            <MapPin size={17} className="text-[#342213]" />
-                          </div>
-                        </div>
+                  <div className="p-7 flex flex-col flex-1 justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-5">
+                        <span
+                          className={`text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
+                            c.comingSoon
+                              ? 'bg-[#F6E7D5] text-[#9F2F2B]'
+                              : 'bg-[#BF440F] text-[#FFFFFF]'
+                          }`}
+                        >
+                          {c.status}
+                        </span>
+                        <MapPin size={17} className="text-[#BF440F]" />
+                      </div>
 
-                        <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#342213] mb-1.5">
-                          {c.name}
-                        </h2>
-                        <p className="text-[14px] font-semibold text-[#BF440F] mb-5">{c.venue}</p>
+                      <h2 className="font-display text-2xl font-bold text-[#342213] mb-1">
+                        {c.name}
+                      </h2>
+                      <p className="text-[14px] font-semibold text-[#BF440F] mb-4">{c.venue}</p>
 
-                        <div className="rounded-2xl bg-[#FFFFFF] border border-[#F6E7D5] p-4 text-[13px] text-[#55534E]">
-                          {c.comingSoon
-                            ? 'Enquire Now — visits available once the centre opens.'
-                            : 'Open morning visits available Monday to Friday, 9:00 AM–12:00 PM.'}
-                        </div>
-                      </DepthLayer>
+                      <p className="text-[13.5px] text-[#55534E] leading-relaxed">
+                        {c.comingSoon
+                          ? 'Enquire Now — visits available once the centre opens.'
+                          : 'Open morning visits available Monday to Friday, 9:00 AM–12:00 PM.'}
+                      </p>
+                    </div>
 
-                      <DepthLayer z={28} className="mt-8 pt-6 border-t border-[#F6E7D5] flex flex-wrap gap-2.5">
-                        {!c.comingSoon ? (
-                          <>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onOpenBooking?.(c.id);
-                              }}
-                              className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-full bg-[#342213] text-[#FFFFFF] text-[13px] font-semibold tactile-btn-dark cursor-pointer whitespace-nowrap"
-                            >
-                              <Calendar size={13} className="text-[#BF440F]" />
-                              <span>Book a Centre Visit</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                openMaps(c.mapQuery);
-                              }}
-                              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-[#F6E7D5] bg-white text-[#342213] text-[13px] font-semibold hover:bg-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
-                            >
-                              <NavIcon size={13} />
-                              <span>Get Directions</span>
-                            </button>
-                          </>
-                        ) : (
+                    <div className="mt-7 pt-5 border-t border-[#F6E7D5] flex flex-wrap gap-2.5">
+                      {!c.comingSoon ? (
+                        <>
                           <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              onOpenBooking?.('kismathpur');
+                              onOpenBooking?.(c.id);
                             }}
-                            className="w-full py-3 rounded-full bg-[#BF440F] text-[#FFFFFF] text-[13px] font-bold tactile-btn-butter cursor-pointer"
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full bg-[#BF440F] hover:bg-[#9F2F2B] text-[#FFFFFF] text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
                           >
-                            Enquire Now
+                            <Calendar size={13} />
+                            <span>Book a Visit</span>
                           </button>
-                        )}
-                      </DepthLayer>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openMaps(c.mapQuery);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#E4D2BC] bg-[#FFFFFF] text-[#342213] text-[13px] font-semibold hover:bg-[#F6E7D5]/60 transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            <NavIcon size={13} />
+                            <span>Directions</span>
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenBooking?.('kismathpur');
+                          }}
+                          className="w-full py-2.5 rounded-full bg-[#342213] hover:bg-[#BF440F] text-[#FFFFFF] text-[13px] font-semibold transition-colors cursor-pointer"
+                        >
+                          Enquire Now
+                        </button>
+                      )}
                     </div>
                   </div>
-                </Tilt3D>
+                </div>
               </FadeUp>
             );
           })}
@@ -513,7 +496,7 @@ export default function CentresSection({ onOpenBooking }) {
 
         {/* Help Card */}
         <FadeUp delay={0.1}>
-          <div className="clay-card rounded-[28px] border border-[#F6E7D5] bg-[#FFFFFF] p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div className="rounded-[24px] border border-[#E4D2BC] bg-[#F6E7D5]/65 p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
             <div>
               <h3 className="font-display font-bold text-xl text-[#342213] mb-1">
                 We invite you to experience Rock Tumblerz in person.
@@ -525,7 +508,7 @@ export default function CentresSection({ onOpenBooking }) {
             <button
               type="button"
               onClick={() => onOpenBooking?.('nanakramguda')}
-              className="shrink-0 px-6 py-3 rounded-full bg-[#342213] text-[#FFFFFF] text-[13px] font-semibold tactile-btn-dark cursor-pointer whitespace-nowrap"
+              className="shrink-0 px-6 py-3 rounded-full bg-[#BF440F] hover:bg-[#9F2F2B] text-[#FFFFFF] text-[13.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
               Book a Centre Visit
             </button>

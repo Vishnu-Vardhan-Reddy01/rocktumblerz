@@ -1,11 +1,9 @@
 import DailyRhythmSection from '../sections/DailyRhythmSection';
-import FinalCTASection from '../sections/FinalCTASection';
 
-export default function DayPage({ onOpenBooking }) {
+export default function DayPage() {
   return (
     <main>
       <DailyRhythmSection />
-      <FinalCTASection onOpenBooking={onOpenBooking} />
     </main>
   );
 }
